@@ -1,20 +1,52 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Target } from "lucide-react";
+import { Target, LayoutDashboard, Calendar, BarChart3 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function Layout({ children, currentPageName }) {
+  const navItems = [
+    { name: "Dashboard", icon: LayoutDashboard, label: "Dashboard" },
+    { name: "Calendar", icon: Calendar, label: "Calendario" },
+    { name: "Gantt", icon: BarChart3, label: "Gantt" },
+  ];
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b border-slate-100 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <Link to={createPageUrl("Dashboard")} className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center">
-              <Target className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-slate-800 text-sm tracking-tight">LATAM Action Plan</span>
-          </Link>
-          <span className="text-xs text-slate-400 hidden sm:block">LT Meeting Salvador 2026</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center justify-between h-14">
+            <Link to={createPageUrl("Dashboard")} className="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center">
+                <Target className="w-4 h-4 text-white" />
+              </div>
+              <span className="font-bold text-slate-800 text-sm tracking-tight">LATAM Action Plan</span>
+            </Link>
+            
+            <nav className="hidden md:flex items-center gap-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = currentPageName === item.name;
+                return (
+                  <Link
+                    key={item.name}
+                    to={createPageUrl(item.name)}
+                    className={cn(
+                      "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors",
+                      isActive
+                        ? "bg-indigo-50 text-indigo-600"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    )}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <span className="text-xs text-slate-400 hidden lg:block">LT Meeting Salvador 2026</span>
+          </div>
         </div>
       </header>
       <main>{children}</main>

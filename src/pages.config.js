@@ -49,12 +49,16 @@
  */
 import Dashboard from './pages/Dashboard';
 import InitiativeDetail from './pages/InitiativeDetail';
+import Calendar from './pages/Calendar';
+import Gantt from './pages/Gantt';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
     "Dashboard": Dashboard,
     "InitiativeDetail": InitiativeDetail,
+    "Calendar": Calendar,
+    "Gantt": Gantt,
 }
 
 export const pagesConfig = {
