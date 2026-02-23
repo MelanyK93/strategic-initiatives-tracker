@@ -51,6 +51,8 @@ import Dashboard from './pages/Dashboard';
 import InitiativeDetail from './pages/InitiativeDetail';
 import Calendar from './pages/Calendar';
 import Gantt from './pages/Gantt';
+import MyTasks from './pages/MyTasks';
+import ManageUsers from './pages/ManageUsers';
 import __Layout from './Layout.jsx';
 
 
@@ -59,6 +61,8 @@ export const PAGES = {
     "InitiativeDetail": InitiativeDetail,
     "Calendar": Calendar,
     "Gantt": Gantt,
+    "MyTasks": MyTasks,
+    "ManageUsers": ManageUsers,
 }
 
 export const pagesConfig = {

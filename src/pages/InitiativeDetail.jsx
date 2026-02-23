@@ -33,6 +33,17 @@ export default function InitiativeDetail() {
   const [form, setForm] = useState(null);
   const [editing, setEditing] = useState(false);
 
+  const { data: currentUser } = useQuery({
+    queryKey: ["currentUser"],
+    queryFn: () => base44.auth.me(),
+  });
+
+  const { data: users = [] } = useQuery({
+    queryKey: ["users"],
+    queryFn: () => base44.entities.User.list(),
+    enabled: currentUser?.role === "admin",
+  });
+
   useEffect(() => {
     if (initiative) {
       setForm({
@@ -40,6 +51,7 @@ export default function InitiativeDetail() {
         area: initiative.area || "",
         country: initiative.country || "",
         responsible: initiative.responsible || "",
+        assigned_to: initiative.assigned_to || "",
         action: initiative.action || "",
         timeline: initiative.timeline || "",
         priority: initiative.priority || "medium",
@@ -220,6 +232,13 @@ export default function InitiativeDetail() {
                 <InfoItem icon={User} label="Responsable" value={initiative.responsible} />
                 <InfoItem icon={Clock} label="Período" value={initiative.timeline} />
               </div>
+
+              {initiative.assigned_to && (
+                <div className="p-3 rounded-lg bg-indigo-50 border border-indigo-100">
+                  <p className="text-xs text-indigo-600 font-medium mb-1">Asignado a:</p>
+                  <p className="text-sm text-indigo-800">{initiative.assigned_to}</p>
+                </div>
+              )}
 
               <div className="space-y-1.5">
                 <p className="text-xs text-slate-400 uppercase tracking-wider">Acción</p>

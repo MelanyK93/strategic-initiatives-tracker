@@ -1,15 +1,24 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Target, LayoutDashboard, Calendar, BarChart3 } from "lucide-react";
+import { Target, LayoutDashboard, Calendar, BarChart3, User, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
 
 export default function Layout({ children, currentPageName }) {
+  const { data: user } = useQuery({
+    queryKey: ["currentUser"],
+    queryFn: () => base44.auth.me(),
+  });
+
   const navItems = [
-    { name: "Dashboard", icon: LayoutDashboard, label: "Dashboard" },
-    { name: "Calendar", icon: Calendar, label: "Calendario" },
-    { name: "Gantt", icon: BarChart3, label: "Gantt" },
-  ];
+    { name: "Dashboard", icon: LayoutDashboard, label: "Dashboard", roles: ["admin", "user"] },
+    { name: "MyTasks", icon: User, label: "Mis Tareas", roles: ["user", "admin"] },
+    { name: "Calendar", icon: Calendar, label: "Calendario", roles: ["admin", "user"] },
+    { name: "Gantt", icon: BarChart3, label: "Gantt", roles: ["admin", "user"] },
+    { name: "ManageUsers", icon: Users, label: "Usuarios", roles: ["admin"] },
+  ].filter((item) => !user || item.roles.includes(user.role));
 
   return (
     <div className="min-h-screen bg-slate-50">
