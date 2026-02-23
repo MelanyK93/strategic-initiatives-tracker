@@ -173,6 +173,23 @@ export default function InitiativeDetail() {
                 </div>
               </div>
 
+              {currentUser?.role === "admin" && (
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Asignar a usuario</Label>
+                  <Select value={form.assigned_to || "none"} onValueChange={(v) => setForm({ ...form, assigned_to: v === "none" ? "" : v })}>
+                    <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">Sin asignar</SelectItem>
+                      {users.map((u) => (
+                        <SelectItem key={u.id} value={u.email}>
+                          {u.full_name || u.email}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
               <div className="space-y-1.5">
                 <Label className="text-xs text-slate-500">Acción</Label>
                 <Textarea value={form.action} onChange={(e) => setForm({ ...form, action: e.target.value })} className="bg-white min-h-[100px]" />
