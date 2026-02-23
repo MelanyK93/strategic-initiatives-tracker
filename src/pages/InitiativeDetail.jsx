@@ -1,0 +1,301 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Skeleton } from "@/components/ui/skeleton";
+import { ArrowLeft, Save, MapPin, User, Clock, Building2, MessageSquare } from "lucide-react";
+import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
+import UpdateForm from "@/components/initiatives/UpdateForm";
+import { format } from "date-fns";
+
+export default function InitiativeDetail() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get("id");
+  const queryClient = useQueryClient();
+
+  const { data: initiative, isLoading } = useQuery({
+    queryKey: ["initiative", id],
+    queryFn: async () => {
+      const list = await base44.entities.Initiative.list();
+      return list.find((i) => i.id === id);
+    },
+    enabled: !!id,
+  });
+
+  const [form, setForm] = useState(null);
+  const [editing, setEditing] = useState(false);
+
+  useEffect(() => {
+    if (initiative) {
+      setForm({
+        title: initiative.title || "",
+        area: initiative.area || "",
+        country: initiative.country || "",
+        responsible: initiative.responsible || "",
+        action: initiative.action || "",
+        timeline: initiative.timeline || "",
+        priority: initiative.priority || "medium",
+        status: initiative.status || "not_started",
+        progress: initiative.progress || 0,
+        comments: initiative.comments || "",
+      });
+    }
+  }, [initiative]);
+
+  const updateMutation = useMutation({
+    mutationFn: (data) => base44.entities.Initiative.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiative", id] });
+      queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+      setEditing(false);
+    },
+  });
+
+  const addUpdateMutation = useMutation({
+    mutationFn: async (note) => {
+      const user = await base44.auth.me();
+      const updates = [...(initiative.updates || []), {
+        date: new Date().toISOString(),
+        author: user?.full_name || user?.email || "Anónimo",
+        note,
+      }];
+      return base44.entities.Initiative.update(id, { updates });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiative", id] });
+      queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+    },
+  });
+
+  const handleSave = () => {
+    updateMutation.mutate(form);
+  };
+
+  if (isLoading || !form) {
+    return (
+      <div className="max-w-3xl mx-auto p-6 space-y-4">
+        <Skeleton className="h-8 w-48" />
+        <Skeleton className="h-64 rounded-xl" />
+      </div>
+    );
+  }
+
+  if (!initiative) {
+    return (
+      <div className="max-w-3xl mx-auto p-6 text-center py-20">
+        <p className="text-slate-500">Iniciativa no encontrada</p>
+        <Link to={createPageUrl("Dashboard")}>
+          <Button variant="outline" className="mt-4">Volver al dashboard</Button>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50/50">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {/* Back */}
+        <Link to={createPageUrl("Dashboard")} className="inline-flex items-center text-sm text-slate-500 hover:text-indigo-600 transition-colors">
+          <ArrowLeft className="w-4 h-4 mr-1" />
+          Volver al dashboard
+        </Link>
+
+        {/* Title & Status */}
+        <div className="space-y-3">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex-1">
+              {editing ? (
+                <Input
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="text-xl font-bold bg-white"
+                />
+              ) : (
+                <h1 className="text-xl font-bold text-slate-800">{initiative.title}</h1>
+              )}
+            </div>
+            <Button
+              variant={editing ? "default" : "outline"}
+              size="sm"
+              onClick={editing ? handleSave : () => setEditing(true)}
+              disabled={updateMutation.isPending}
+              className={editing ? "bg-indigo-600 hover:bg-indigo-700" : ""}
+            >
+              {editing ? <><Save className="w-3.5 h-3.5 mr-1.5" /> Guardar</> : "Editar"}
+            </Button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <StatusBadge status={initiative.status} />
+            <PriorityBadge priority={initiative.priority} />
+          </div>
+        </div>
+
+        {/* Details Card */}
+        <Card className="border-0 shadow-sm p-6 space-y-5">
+          {editing ? (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Área</Label>
+                  <Input value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="bg-white" />
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">País / Región</Label>
+                  <Input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="bg-white" />
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Responsable(s)</Label>
+                  <Input value={form.responsible} onChange={(e) => setForm({ ...form, responsible: e.target.value })} className="bg-white" />
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Período</Label>
+                  <Input value={form.timeline} onChange={(e) => setForm({ ...form, timeline: e.target.value })} className="bg-white" />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label className="text-xs text-slate-500">Acción</Label>
+                <Textarea value={form.action} onChange={(e) => setForm({ ...form, action: e.target.value })} className="bg-white min-h-[100px]" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Estado</Label>
+                  <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
+                    <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="not_started">Sin iniciar</SelectItem>
+                      <SelectItem value="in_progress">En progreso</SelectItem>
+                      <SelectItem value="completed">Completado</SelectItem>
+                      <SelectItem value="at_risk">En riesgo</SelectItem>
+                      <SelectItem value="blocked">Bloqueado</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Prioridad</Label>
+                  <Select value={form.priority} onValueChange={(v) => setForm({ ...form, priority: v })}>
+                    <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="high">Alta</SelectItem>
+                      <SelectItem value="medium">Media</SelectItem>
+                      <SelectItem value="low">Baja</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex justify-between">
+                  <Label className="text-xs text-slate-500">Progreso</Label>
+                  <span className="text-sm font-semibold text-slate-700">{form.progress}%</span>
+                </div>
+                <Slider
+                  value={[form.progress]}
+                  onValueChange={([v]) => setForm({ ...form, progress: v })}
+                  max={100}
+                  step={5}
+                  className="mt-1"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label className="text-xs text-slate-500">Comentarios</Label>
+                <Textarea value={form.comments} onChange={(e) => setForm({ ...form, comments: e.target.value })} className="bg-white" />
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <InfoItem icon={Building2} label="Área" value={initiative.area} />
+                <InfoItem icon={MapPin} label="País" value={initiative.country} />
+                <InfoItem icon={User} label="Responsable" value={initiative.responsible} />
+                <InfoItem icon={Clock} label="Período" value={initiative.timeline} />
+              </div>
+
+              <div className="space-y-1.5">
+                <p className="text-xs text-slate-400 uppercase tracking-wider">Acción</p>
+                <p className="text-sm text-slate-700 leading-relaxed">{initiative.action}</p>
+              </div>
+
+              {initiative.comments && (
+                <div className="space-y-1.5">
+                  <p className="text-xs text-slate-400 uppercase tracking-wider">Comentarios</p>
+                  <p className="text-sm text-slate-600">{initiative.comments}</p>
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <div className="flex justify-between">
+                  <span className="text-xs text-slate-400 uppercase tracking-wider">Progreso</span>
+                  <span className="text-sm font-semibold text-slate-700">{initiative.progress || 0}%</span>
+                </div>
+                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500"
+                    style={{ width: `${initiative.progress || 0}%` }}
+                  />
+                </div>
+              </div>
+            </>
+          )}
+        </Card>
+
+        {/* Updates Section */}
+        <Card className="border-0 shadow-sm p-6 space-y-5">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="w-4 h-4 text-indigo-500" />
+            <h2 className="text-sm font-semibold text-slate-700">Actualizaciones</h2>
+          </div>
+
+          <UpdateForm onSubmit={(note) => addUpdateMutation.mutate(note)} isSubmitting={addUpdateMutation.isPending} />
+
+          {initiative.updates && initiative.updates.length > 0 ? (
+            <div className="space-y-3 pt-2">
+              {[...initiative.updates].reverse().map((update, idx) => (
+                <div key={idx} className="flex gap-3 p-3 rounded-lg bg-slate-50">
+                  <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-xs font-semibold text-indigo-600">
+                      {(update.author || "A")[0].toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-slate-700">{update.author}</span>
+                      <span className="text-[10px] text-slate-400">
+                        {update.date ? format(new Date(update.date), "dd MMM yyyy, HH:mm") : ""}
+                      </span>
+                    </div>
+                    <p className="text-sm text-slate-600 mt-1">{update.note}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-400 text-center py-4">Aún no hay actualizaciones</p>
+          )}
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function InfoItem({ icon: Icon, label, value }) {
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center gap-1.5 text-slate-400">
+        <Icon className="w-3 h-3" />
+        <span className="text-[10px] uppercase tracking-wider">{label}</span>
+      </div>
+      <p className="text-sm font-medium text-slate-700">{value || "—"}</p>
+    </div>
+  );
+}
