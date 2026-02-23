@@ -14,7 +14,6 @@ export default function Layout({ children, currentPageName }) {
 
   const navItems = [
     { name: "Dashboard", icon: LayoutDashboard, label: "Dashboard", roles: ["admin", "user"] },
-    { name: "MyTasks", icon: User, label: "Mis Tareas", roles: ["user", "admin"] },
     { name: "Calendar", icon: Calendar, label: "Calendario", roles: ["admin", "user"] },
     { name: "Gantt", icon: BarChart3, label: "Gantt", roles: ["admin", "user"] },
     { name: "ManageUsers", icon: Users, label: "Usuarios", roles: ["admin"] },
