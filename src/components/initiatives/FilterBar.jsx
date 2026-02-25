@@ -32,7 +32,7 @@ export default function FilterBar({ filters, setFilters, areas, countries, timel
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
         <Input
-          placeholder="Buscar iniciativa, responsable, acción..."
+          placeholder="Search initiative, responsible, action..."
           value={filters.search}
           onChange={(e) => setFilters({ ...filters, search: e.target.value })}
           className="pl-10 bg-white border-slate-200 h-11 text-sm"
@@ -66,7 +66,7 @@ export default function FilterBar({ filters, setFilters, areas, countries, timel
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Todas las áreas</SelectItem>
+            <SelectItem value="all">All Areas</SelectItem>
             {areas.map((a) => (
               <SelectItem key={a} value={a}>{a}</SelectItem>
             ))}
@@ -78,7 +78,7 @@ export default function FilterBar({ filters, setFilters, areas, countries, timel
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Todos los países</SelectItem>
+            <SelectItem value="all">All Countries</SelectItem>
             {countries.map((c) => (
               <SelectItem key={c} value={c}>{c}</SelectItem>
             ))}
@@ -90,7 +90,7 @@ export default function FilterBar({ filters, setFilters, areas, countries, timel
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Todos los períodos</SelectItem>
+            <SelectItem value="all">All Timelines</SelectItem>
             {timelines.map((t) => (
               <SelectItem key={t} value={t}>{t}</SelectItem>
             ))}
@@ -99,7 +99,7 @@ export default function FilterBar({ filters, setFilters, areas, countries, timel
 
         {hasFilters && (
           <Button variant="ghost" size="sm" onClick={resetFilters} className="text-xs text-slate-500 h-9">
-            <X className="w-3 h-3 mr-1" /> Limpiar
+            <X className="w-3 h-3 mr-1" /> Clear
           </Button>
         )}
       </div>
