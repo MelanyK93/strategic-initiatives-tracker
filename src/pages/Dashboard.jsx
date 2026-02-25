@@ -1,18 +1,16 @@
 import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Target, CheckCircle2, AlertTriangle, Clock, LayoutGrid, List } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Target, CheckCircle2, AlertTriangle, Clock } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
-import StatusChart from "@/components/dashboard/StatusChart";
-import TimelineChart from "@/components/dashboard/TimelineChart";
 import FilterBar from "@/components/initiatives/FilterBar";
-import InitiativeCard from "@/components/initiatives/InitiativeCard";
+import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 
 export default function Dashboard() {
-  const [view, setView] = useState("grid");
   const [filters, setFilters] = useState({
     search: "",
     status: "all",
@@ -89,34 +87,10 @@ export default function Dashboard() {
           <StatCard label="En riesgo" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
         </div>
 
-        {/* Charts */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <StatusChart initiatives={initiatives} />
-          <TimelineChart initiatives={initiatives} />
-        </div>
-
-        {/* Filters & List */}
+        {/* Filters & Table */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-800">Iniciativas ({filtered.length})</h2>
-            <div className="flex gap-1 bg-white rounded-lg border border-slate-200 p-0.5">
-              <Button
-                variant={view === "grid" ? "default" : "ghost"}
-                size="sm"
-                onClick={() => setView("grid")}
-                className={view === "grid" ? "bg-slate-800 text-white h-7 w-7 p-0" : "h-7 w-7 p-0 text-slate-400"}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-              </Button>
-              <Button
-                variant={view === "list" ? "default" : "ghost"}
-                size="sm"
-                onClick={() => setView("list")}
-                className={view === "list" ? "bg-slate-800 text-white h-7 w-7 p-0" : "h-7 w-7 p-0 text-slate-400"}
-              >
-                <List className="w-3.5 h-3.5" />
-              </Button>
-            </div>
+            <h2 className="text-lg font-semibold text-slate-800">Summary - Todas las Acciones ({filtered.length})</h2>
           </div>
 
           <FilterBar
@@ -133,14 +107,113 @@ export default function Dashboard() {
               <p className="text-slate-500 text-sm">No se encontraron iniciativas con los filtros seleccionados</p>
             </div>
           ) : (
-            <div className={view === "grid"
-              ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"
-              : "space-y-3"
-            }>
-              {filtered.map((initiative) => (
-                <InitiativeCard key={initiative.id} initiative={initiative} />
-              ))}
-            </div>
+            <>
+              {/* Desktop Table */}
+              <div className="hidden lg:block bg-white rounded-xl border border-slate-200 overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-slate-50 border-b border-slate-200">
+                      <tr>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Título</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Área</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">País</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Responsable</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Estado</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Prioridad</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Progreso</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Timeline</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {filtered.map((initiative) => (
+                        <tr key={initiative.id} className="hover:bg-slate-50 transition-colors">
+                          <td className="px-4 py-3">
+                            <Link 
+                              to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id}
+                              className="text-sm font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                            >
+                              {initiative.title}
+                            </Link>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.area || "—"}</td>
+                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.country || "—"}</td>
+                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.responsible || "—"}</td>
+                          <td className="px-4 py-3">
+                            <StatusBadge status={initiative.status} />
+                          </td>
+                          <td className="px-4 py-3">
+                            <PriorityBadge priority={initiative.priority} />
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex items-center gap-2">
+                              <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[80px]">
+                                <div
+                                  className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
+                                  style={{ width: `${initiative.progress || 0}%` }}
+                                />
+                              </div>
+                              <span className="text-xs text-slate-500 min-w-[32px]">{initiative.progress || 0}%</span>
+                            </div>
+                          </td>
+                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.timeline || "—"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Mobile Cards */}
+              <div className="lg:hidden space-y-3">
+                {filtered.map((initiative) => (
+                  <Link
+                    key={initiative.id}
+                    to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id}
+                    className="block bg-white rounded-lg border border-slate-200 p-4 hover:shadow-md transition-shadow"
+                  >
+                    <h3 className="font-semibold text-slate-800 text-sm mb-2">{initiative.title}</h3>
+                    <div className="space-y-2 text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Área:</span>
+                        <span className="text-slate-700 font-medium">{initiative.area || "—"}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">País:</span>
+                        <span className="text-slate-700 font-medium">{initiative.country || "—"}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Responsable:</span>
+                        <span className="text-slate-700 font-medium">{initiative.responsible || "—"}</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-500">Estado:</span>
+                        <StatusBadge status={initiative.status} />
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-500">Prioridad:</span>
+                        <PriorityBadge priority={initiative.priority} />
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-slate-500">Progreso:</span>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[60px]">
+                            <div
+                              className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
+                              style={{ width: `${initiative.progress || 0}%` }}
+                            />
+                          </div>
+                          <span className="text-slate-600 font-medium">{initiative.progress || 0}%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Timeline:</span>
+                        <span className="text-slate-700 font-medium">{initiative.timeline || "—"}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </>
           )}
         </div>
       </div>
