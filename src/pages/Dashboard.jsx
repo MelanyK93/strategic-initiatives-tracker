@@ -1,8 +1,9 @@
 import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Target, CheckCircle2, AlertTriangle, Clock } from "lucide-react";
+import { Target, CheckCircle2, AlertTriangle, Clock, Download } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
@@ -11,6 +12,7 @@ import FilterBar from "@/components/initiatives/FilterBar";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 
 export default function Dashboard() {
+  const [isExporting, setIsExporting] = useState(false);
   const [filters, setFilters] = useState({
     search: "",
     status: "all",
@@ -54,6 +56,26 @@ export default function Dashboard() {
     inProgress: initiatives.filter((i) => i.status === "in_progress").length,
   }), [initiatives]);
 
+  const handleExportPDF = async () => {
+    try {
+      setIsExporting(true);
+      const response = await base44.functions.invoke('exportSummary', { filters });
+      const blob = new Blob([response.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      a.remove();
+    } catch (error) {
+      console.error('Error exporting PDF:', error);
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="p-6 max-w-7xl mx-auto space-y-6">
@@ -91,6 +113,15 @@ export default function Dashboard() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-slate-800">Summary - Todas las Acciones ({filtered.length})</h2>
+            <Button
+              onClick={handleExportPDF}
+              disabled={isExporting || filtered.length === 0}
+              size="sm"
+              className="bg-indigo-600 hover:bg-indigo-700"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              {isExporting ? 'Generando...' : 'Descargar PDF'}
+            </Button>
           </div>
 
           <FilterBar
