@@ -32,7 +32,7 @@ export default function Dashboard() {
   const timelines = useMemo(() => [...new Set(initiatives.map((i) => i.timeline).filter(Boolean))].sort(), [initiatives]);
 
   const filtered = useMemo(() => {
-    return initiatives.filter((i) => {
+    const result = initiatives.filter((i) => {
       const search = filters.search.toLowerCase();
       const matchSearch = !search ||
         i.title?.toLowerCase().includes(search) ||
@@ -46,6 +46,13 @@ export default function Dashboard() {
       const matchCountry = filters.country === "all" || i.country === filters.country;
       const matchTimeline = filters.timeline === "all" || i.timeline === filters.timeline;
       return matchSearch && matchStatus && matchPriority && matchArea && matchCountry && matchTimeline;
+    });
+    
+    // Sort by timeline
+    return result.sort((a, b) => {
+      const timelineA = a.timeline || "zzz";
+      const timelineB = b.timeline || "zzz";
+      return timelineA.localeCompare(timelineB);
     });
   }, [initiatives, filters]);
 
@@ -61,14 +68,30 @@ export default function Dashboard() {
       setIsExporting(true);
       const response = await base44.functions.invoke('exportSummary', { filters });
       const blob = new Blob([response.data], { type: 'application/pdf' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      a.remove();
+      
+      // Mobile-friendly download
+      if (navigator.userAgent.match(/iPhone|iPad|iPod|Android/i)) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const base64data = reader.result;
+          const a = document.createElement('a');
+          a.href = base64data;
+          a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        };
+        reader.readAsDataURL(blob);
+      } else {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        a.remove();
+      }
     } catch (error) {
       console.error('Error exporting PDF:', error);
     } finally {

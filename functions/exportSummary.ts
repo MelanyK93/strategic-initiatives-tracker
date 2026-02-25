@@ -34,6 +34,13 @@ Deno.serve(async (req) => {
             });
         }
 
+        // Sort by timeline
+        initiatives.sort((a, b) => {
+            const timelineA = a.timeline || "zzz";
+            const timelineB = b.timeline || "zzz";
+            return timelineA.localeCompare(timelineB);
+        });
+
         const doc = new jsPDF({ orientation: 'landscape' });
 
         // Title
