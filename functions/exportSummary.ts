@@ -41,22 +41,22 @@ Deno.serve(async (req) => {
         doc.text('LATAM Action Plan 2026 - Summary', 20, 20);
 
         doc.setFontSize(10);
-        doc.text(`Generado: ${new Date().toLocaleDateString('es-MX')}`, 20, 28);
-        doc.text(`Total de acciones: ${initiatives.length}`, 20, 34);
+        doc.text(`Generated: ${new Date().toLocaleDateString('en-US')}`, 20, 28);
+        doc.text(`Total Actions: ${initiatives.length}`, 20, 34);
 
         // Status labels map
         const statusLabels = {
-            not_started: 'Sin iniciar',
-            in_progress: 'En progreso',
-            completed: 'Completado',
-            at_risk: 'En riesgo',
-            blocked: 'Bloqueado'
+            not_started: 'Not Started',
+            in_progress: 'In Progress',
+            completed: 'Completed',
+            at_risk: 'At Risk',
+            blocked: 'Blocked'
         };
 
         const priorityLabels = {
-            high: 'Alta',
-            medium: 'Media',
-            low: 'Baja'
+            high: 'High',
+            medium: 'Medium',
+            low: 'Low'
         };
 
         // Table
@@ -67,13 +67,13 @@ Deno.serve(async (req) => {
         // Table headers
         doc.setFontSize(9);
         doc.setFont(undefined, 'bold');
-        doc.text('Título', 15, y);
-        doc.text('Área', 75, y);
-        doc.text('País', 110, y);
-        doc.text('Responsable', 135, y);
-        doc.text('Estado', 175, y);
-        doc.text('Prioridad', 210, y);
-        doc.text('Progreso', 240, y);
+        doc.text('Title', 15, y);
+        doc.text('Area', 75, y);
+        doc.text('Country', 110, y);
+        doc.text('Responsible', 135, y);
+        doc.text('Status', 175, y);
+        doc.text('Priority', 210, y);
+        doc.text('Progress', 240, y);
         doc.text('Timeline', 265, y);
         
         y += 2;

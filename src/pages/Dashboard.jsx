@@ -98,21 +98,21 @@ export default function Dashboard() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold text-slate-800">LATAM Action Plan 2026</h1>
-          <p className="text-sm text-slate-500 mt-1">LT Meeting Salvador — Seguimiento de iniciativas estratégicas</p>
+          <p className="text-sm text-slate-500 mt-1">LT Meeting Salvador — Strategic Initiatives Tracking</p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard label="Total" value={stats.total} icon={Target} color="bg-indigo-500" />
-          <StatCard label="En progreso" value={stats.inProgress} icon={Clock} color="bg-blue-500" />
-          <StatCard label="Completadas" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
-          <StatCard label="En riesgo" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
+          <StatCard label="In Progress" value={stats.inProgress} icon={Clock} color="bg-blue-500" />
+          <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
+          <StatCard label="At Risk" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
         </div>
 
         {/* Filters & Table */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-800">Summary - Todas las Acciones ({filtered.length})</h2>
+            <h2 className="text-lg font-semibold text-slate-800">Summary - All Actions ({filtered.length})</h2>
             <Button
               onClick={handleExportPDF}
               disabled={isExporting || filtered.length === 0}
@@ -120,7 +120,7 @@ export default function Dashboard() {
               className="bg-indigo-600 hover:bg-indigo-700"
             >
               <Download className="w-4 h-4 mr-2" />
-              {isExporting ? 'Generando...' : 'Descargar PDF'}
+              {isExporting ? 'Generating...' : 'Download Summary PDF'}
             </Button>
           </div>
 
@@ -135,7 +135,7 @@ export default function Dashboard() {
           {filtered.length === 0 ? (
             <div className="text-center py-16">
               <Target className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <p className="text-slate-500 text-sm">No se encontraron iniciativas con los filtros seleccionados</p>
+              <p className="text-slate-500 text-sm">No initiatives found with the selected filters</p>
             </div>
           ) : (
             <>
@@ -145,13 +145,13 @@ export default function Dashboard() {
                   <table className="w-full">
                     <thead className="bg-slate-50 border-b border-slate-200">
                       <tr>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Título</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Área</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">País</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Responsable</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Estado</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Prioridad</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Progreso</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Title</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Area</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Country</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Responsible</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Priority</th>
+                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Progress</th>
                         <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Timeline</th>
                       </tr>
                     </thead>
@@ -205,27 +205,27 @@ export default function Dashboard() {
                     <h3 className="font-semibold text-slate-800 text-sm mb-2">{initiative.title}</h3>
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Área:</span>
+                        <span className="text-slate-500">Area:</span>
                         <span className="text-slate-700 font-medium">{initiative.area || "—"}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">País:</span>
+                        <span className="text-slate-500">Country:</span>
                         <span className="text-slate-700 font-medium">{initiative.country || "—"}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-500">Responsable:</span>
+                        <span className="text-slate-500">Responsible:</span>
                         <span className="text-slate-700 font-medium">{initiative.responsible || "—"}</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Estado:</span>
+                        <span className="text-slate-500">Status:</span>
                         <StatusBadge status={initiative.status} />
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Prioridad:</span>
+                        <span className="text-slate-500">Priority:</span>
                         <PriorityBadge priority={initiative.priority} />
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Progreso:</span>
+                        <span className="text-slate-500">Progress:</span>
                         <div className="flex items-center gap-2">
                           <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[60px]">
                             <div

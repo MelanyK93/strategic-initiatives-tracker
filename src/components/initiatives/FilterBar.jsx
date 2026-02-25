@@ -5,19 +5,19 @@ import { Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const STATUS_OPTIONS = [
-  { value: "all", label: "Todos los estados" },
-  { value: "not_started", label: "Sin iniciar" },
-  { value: "in_progress", label: "En progreso" },
-  { value: "completed", label: "Completado" },
-  { value: "at_risk", label: "En riesgo" },
-  { value: "blocked", label: "Bloqueado" },
+  { value: "all", label: "All Statuses" },
+  { value: "not_started", label: "Not Started" },
+  { value: "in_progress", label: "In Progress" },
+  { value: "completed", label: "Completed" },
+  { value: "at_risk", label: "At Risk" },
+  { value: "blocked", label: "Blocked" },
 ];
 
 const PRIORITY_OPTIONS = [
-  { value: "all", label: "Todas las prioridades" },
-  { value: "high", label: "Alta" },
-  { value: "medium", label: "Media" },
-  { value: "low", label: "Baja" },
+  { value: "all", label: "All Priorities" },
+  { value: "high", label: "High" },
+  { value: "medium", label: "Medium" },
+  { value: "low", label: "Low" },
 ];
 
 export default function FilterBar({ filters, setFilters, areas, countries, timelines }) {
