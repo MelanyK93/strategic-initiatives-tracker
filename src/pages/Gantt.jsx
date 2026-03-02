@@ -46,8 +46,8 @@ export default function Gantt() {
             <BarChart3 className="w-5 h-5 text-violet-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">Diagrama de Gantt</h1>
-            <p className="text-sm text-slate-500">Timeline visual de iniciativas por período</p>
+            <h1 className="text-2xl font-bold text-slate-800">Gantt Chart</h1>
+            <p className="text-sm text-slate-500">Visual timeline of initiatives by period</p>
           </div>
         </div>
 
@@ -58,7 +58,7 @@ export default function Gantt() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todas las áreas</SelectItem>
+              <SelectItem value="all">All Areas</SelectItem>
               {areas.map((a) => (
                 <SelectItem key={a} value={a}>{a}</SelectItem>
               ))}
@@ -70,7 +70,7 @@ export default function Gantt() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Todos los países</SelectItem>
+              <SelectItem value="all">All Countries</SelectItem>
               {countries.map((c) => (
                 <SelectItem key={c} value={c}>{c}</SelectItem>
               ))}

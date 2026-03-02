@@ -10,15 +10,15 @@ import { createPageUrl } from "@/utils";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 
 const PERIODS = [
-  { key: "February", label: "Febrero", month: 2 },
-  { key: "Feb.", label: "Febrero", month: 2 },
-  { key: "Feb 28th", label: "Febrero 28", month: 2 },
-  { key: "Q1", label: "Q1 (Ene-Mar)", month: 3 },
-  { key: "IQ", label: "Q1 (Ene-Mar)", month: 3 },
-  { key: "IIQ", label: "Q2 (Abr-Jun)", month: 6 },
-  { key: "Q2", label: "Q2 (Abr-Jun)", month: 6 },
-  { key: "S1", label: "S1 (Ene-Jun)", month: 6 },
-  { key: "S2", label: "S2 (Jul-Dic)", month: 12 },
+  { key: "February", label: "February", month: 2 },
+  { key: "Feb.", label: "February", month: 2 },
+  { key: "Feb 28th", label: "February 28", month: 2 },
+  { key: "Q1", label: "Q1 (Jan-Mar)", month: 3 },
+  { key: "IQ", label: "Q1 (Jan-Mar)", month: 3 },
+  { key: "IIQ", label: "Q2 (Apr-Jun)", month: 6 },
+  { key: "Q2", label: "Q2 (Apr-Jun)", month: 6 },
+  { key: "S1", label: "S1 (Jan-Jun)", month: 6 },
+  { key: "S2", label: "S2 (Jul-Dec)", month: 12 },
 ];
 
 export default function Calendar() {
@@ -58,14 +58,14 @@ export default function Calendar() {
         }
         groups[init.timeline].items.push(init);
       } else {
-        if (!groups["Sin definir"]) {
-          groups["Sin definir"] = {
-            label: "Sin definir",
+        if (!groups["Not defined"]) {
+          groups["Not defined"] = {
+            label: "Not defined",
             month: 1000,
             items: [],
           };
         }
-        groups["Sin definir"].items.push(init);
+        groups["Not defined"].items.push(init);
       }
     });
 
@@ -98,8 +98,8 @@ export default function Calendar() {
             <CalendarIcon className="w-5 h-5 text-indigo-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">Vista de Calendario</h1>
-            <p className="text-sm text-slate-500">Iniciativas organizadas por período de ejecución</p>
+            <h1 className="text-2xl font-bold text-slate-800">Calendar View</h1>
+            <p className="text-sm text-slate-500">Initiatives organized by execution period</p>
           </div>
         </div>
 
@@ -118,7 +118,7 @@ export default function Calendar() {
               
               <div className="p-4 space-y-2 max-h-[400px] overflow-y-auto">
                 {group.items.length === 0 ? (
-                  <p className="text-xs text-slate-400 text-center py-4">Sin iniciativas</p>
+                  <p className="text-xs text-slate-400 text-center py-4">No initiatives</p>
                 ) : (
                   group.items.map((initiative) => (
                     <Link

@@ -81,22 +81,22 @@ export default function MyTasks() {
             <User className="w-5 h-5 text-indigo-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">Mis Tareas</h1>
-            <p className="text-sm text-slate-500">Iniciativas asignadas a {user?.full_name || user?.email}</p>
+            <h1 className="text-2xl font-bold text-slate-800">My Tasks</h1>
+            <p className="text-sm text-slate-500">Initiatives assigned to {user?.full_name || user?.email}</p>
           </div>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Asignadas" value={stats.total} icon={User} color="bg-indigo-500" />
-          <StatCard label="En progreso" value={stats.inProgress} icon={Clock} color="bg-blue-500" />
-          <StatCard label="Completadas" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
-          <StatCard label="En riesgo" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
+          <StatCard label="Assigned" value={stats.total} icon={User} color="bg-indigo-500" />
+          <StatCard label="In Progress" value={stats.inProgress} icon={Clock} color="bg-blue-500" />
+          <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
+          <StatCard label="At Risk" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
         </div>
 
         {/* Filters & List */}
         <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-slate-800">Mis iniciativas ({filtered.length})</h2>
+          <h2 className="text-lg font-semibold text-slate-800">My initiatives ({filtered.length})</h2>
 
           <FilterBar
             filters={filters}
@@ -111,8 +111,8 @@ export default function MyTasks() {
               <User className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <p className="text-slate-500 text-sm">
                 {initiatives.length === 0
-                  ? "No tienes iniciativas asignadas aún"
-                  : "No se encontraron iniciativas con los filtros seleccionados"}
+                  ? "You have no initiatives assigned yet"
+                  : "No initiatives found with the selected filters"}
               </p>
             </div>
           ) : (

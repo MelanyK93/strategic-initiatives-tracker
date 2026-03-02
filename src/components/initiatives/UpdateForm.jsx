@@ -16,7 +16,7 @@ export default function UpdateForm({ onSubmit, isSubmitting }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       <Textarea
-        placeholder="Agregar una actualización o nota de seguimiento..."
+        placeholder="Add an update or follow-up note..."
         value={note}
         onChange={(e) => setNote(e.target.value)}
         className="bg-white border-slate-200 min-h-[80px] text-sm resize-none"
@@ -29,7 +29,7 @@ export default function UpdateForm({ onSubmit, isSubmitting }) {
           className="bg-indigo-600 hover:bg-indigo-700 text-xs"
         >
           <Send className="w-3 h-3 mr-1.5" />
-          Publicar
+          Post
         </Button>
       </div>
     </form>

@@ -30,12 +30,12 @@ export default function ManageUsers() {
       await base44.users.inviteUser(userEmail, "user");
     },
     onSuccess: () => {
-      toast.success("Invitación enviada exitosamente");
+      toast.success("Invitation sent successfully");
       setEmail("");
       queryClient.invalidateQueries({ queryKey: ["users"] });
     },
     onError: (error) => {
-      toast.error(error.message || "Error al enviar la invitación");
+      toast.error(error.message || "Error sending invitation");
     },
   });
 
@@ -50,8 +50,8 @@ export default function ManageUsers() {
       <div className="min-h-screen bg-slate-50/50 flex items-center justify-center p-6">
         <Card className="p-8 text-center max-w-md">
           <Shield className="w-12 h-12 text-amber-500 mx-auto mb-4" />
-          <h2 className="text-xl font-semibold text-slate-800 mb-2">Acceso Restringido</h2>
-          <p className="text-sm text-slate-600">Solo los administradores pueden gestionar usuarios.</p>
+          <h2 className="text-xl font-semibold text-slate-800 mb-2">Restricted Access</h2>
+          <p className="text-sm text-slate-600">Only administrators can manage users.</p>
         </Card>
       </div>
     );
@@ -77,8 +77,8 @@ export default function ManageUsers() {
             <Users className="w-5 h-5 text-indigo-600" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-800">Gestión de Usuarios</h1>
-            <p className="text-sm text-slate-500">Invitar y administrar usuarios del sistema</p>
+            <h1 className="text-2xl font-bold text-slate-800">User Management</h1>
+            <p className="text-sm text-slate-500">Invite and manage system users</p>
           </div>
         </div>
 
@@ -86,22 +86,22 @@ export default function ManageUsers() {
         <Card className="border-0 shadow-sm p-6">
           <div className="flex items-center gap-2 mb-4">
             <UserPlus className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-lg font-semibold text-slate-800">Invitar Usuario</h2>
+            <h2 className="text-lg font-semibold text-slate-800">Invite User</h2>
           </div>
           <form onSubmit={handleInvite} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email del usuario</Label>
+              <Label htmlFor="email">User email</Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="usuario@ejemplo.com"
+                placeholder="user@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="bg-white"
                 required
               />
               <p className="text-xs text-slate-500">
-                El usuario recibirá un email de invitación para crear su cuenta.
+                The user will receive an invitation email to create their account.
               </p>
             </div>
             <Button
@@ -110,7 +110,7 @@ export default function ManageUsers() {
               className="bg-indigo-600 hover:bg-indigo-700"
             >
               <UserPlus className="w-4 h-4 mr-2" />
-              {inviteMutation.isPending ? "Enviando..." : "Enviar Invitación"}
+              {inviteMutation.isPending ? "Sending..." : "Send Invitation"}
             </Button>
           </form>
         </Card>
@@ -119,7 +119,7 @@ export default function ManageUsers() {
         <Card className="border-0 shadow-sm p-6">
           <div className="flex items-center gap-2 mb-4">
             <Users className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-lg font-semibold text-slate-800">Usuarios ({users.length})</h2>
+            <h2 className="text-lg font-semibold text-slate-800">Users ({users.length})</h2>
           </div>
           <div className="space-y-2">
             {users.map((user) => (
@@ -134,7 +134,7 @@ export default function ManageUsers() {
                     </span>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-slate-800">{user.full_name || "Sin nombre"}</p>
+                    <p className="text-sm font-medium text-slate-800">{user.full_name || "No name"}</p>
                     <div className="flex items-center gap-2 mt-0.5">
                       <Mail className="w-3 h-3 text-slate-400" />
                       <p className="text-xs text-slate-500">{user.email}</p>
@@ -154,13 +154,13 @@ export default function ManageUsers() {
                       <Shield className="w-3 h-3 mr-1" /> Admin
                     </>
                   ) : (
-                    "Usuario"
+                    "User"
                   )}
                 </Badge>
               </div>
             ))}
             {users.length === 0 && (
-              <p className="text-center text-sm text-slate-400 py-8">No hay usuarios aún</p>
+              <p className="text-center text-sm text-slate-400 py-8">No users yet</p>
             )}
           </div>
         </Card>
