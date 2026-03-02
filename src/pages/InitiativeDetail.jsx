@@ -244,10 +244,10 @@ export default function InitiativeDetail() {
           ) : (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <InfoItem icon={Building2} label="Área" value={initiative.area} />
-                <InfoItem icon={MapPin} label="País" value={initiative.country} />
-                <InfoItem icon={User} label="Responsable" value={initiative.responsible} />
-                <InfoItem icon={Clock} label="Período" value={initiative.timeline} />
+                <InfoItem icon={Building2} label="Area" value={initiative.area} />
+                <InfoItem icon={MapPin} label="Country" value={initiative.country} />
+                <InfoItem icon={User} label="Responsible" value={initiative.responsible} />
+                <InfoItem icon={Clock} label="Timeline" value={initiative.timeline} />
               </div>
 
               {initiative.assigned_to && (
