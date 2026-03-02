@@ -103,9 +103,9 @@ export default function InitiativeDetail() {
   if (!initiative) {
     return (
       <div className="max-w-3xl mx-auto p-6 text-center py-20">
-        <p className="text-slate-500">Iniciativa no encontrada</p>
+        <p className="text-slate-500">Initiative not found</p>
         <Link to={createPageUrl("Dashboard")}>
-          <Button variant="outline" className="mt-4">Volver al dashboard</Button>
+          <Button variant="outline" className="mt-4">Back to dashboard</Button>
         </Link>
       </div>
     );
@@ -117,7 +117,7 @@ export default function InitiativeDetail() {
         {/* Back */}
         <Link to={createPageUrl("Dashboard")} className="inline-flex items-center text-sm text-slate-500 hover:text-indigo-600 transition-colors">
           <ArrowLeft className="w-4 h-4 mr-1" />
-          Volver al dashboard
+          Back to dashboard
         </Link>
 
         {/* Title & Status */}
@@ -141,7 +141,7 @@ export default function InitiativeDetail() {
               disabled={updateMutation.isPending}
               className={editing ? "bg-indigo-600 hover:bg-indigo-700" : ""}
             >
-              {editing ? <><Save className="w-3.5 h-3.5 mr-1.5" /> Guardar</> : "Editar"}
+              {editing ? <><Save className="w-3.5 h-3.5 mr-1.5" /> Save</> : "Edit"}
             </Button>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -175,11 +175,11 @@ export default function InitiativeDetail() {
 
               {currentUser?.role === "admin" && (
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">Asignar a usuario</Label>
+                  <Label className="text-xs text-slate-500">Assign to user</Label>
                   <Select value={form.assigned_to || "none"} onValueChange={(v) => setForm({ ...form, assigned_to: v === "none" ? "" : v })}>
                     <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="none">Sin asignar</SelectItem>
+                      <SelectItem value="none">Unassigned</SelectItem>
                       {users.map((u) => (
                         <SelectItem key={u.id} value={u.email}>
                           {u.full_name || u.email}
@@ -191,32 +191,32 @@ export default function InitiativeDetail() {
               )}
 
               <div className="space-y-1.5">
-                <Label className="text-xs text-slate-500">Acción</Label>
+                <Label className="text-xs text-slate-500">Action</Label>
                 <Textarea value={form.action} onChange={(e) => setForm({ ...form, action: e.target.value })} className="bg-white min-h-[100px]" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">Estado</Label>
+                  <Label className="text-xs text-slate-500">Status</Label>
                   <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                     <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="not_started">Sin iniciar</SelectItem>
-                      <SelectItem value="in_progress">En progreso</SelectItem>
-                      <SelectItem value="completed">Completado</SelectItem>
-                      <SelectItem value="at_risk">En riesgo</SelectItem>
-                      <SelectItem value="blocked">Bloqueado</SelectItem>
+                      <SelectItem value="not_started">Not Started</SelectItem>
+                      <SelectItem value="in_progress">In Progress</SelectItem>
+                      <SelectItem value="completed">Completed</SelectItem>
+                      <SelectItem value="at_risk">At Risk</SelectItem>
+                      <SelectItem value="blocked">Blocked</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">Prioridad</Label>
+                  <Label className="text-xs text-slate-500">Priority</Label>
                   <Select value={form.priority} onValueChange={(v) => setForm({ ...form, priority: v })}>
                     <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="high">Alta</SelectItem>
-                      <SelectItem value="medium">Media</SelectItem>
-                      <SelectItem value="low">Baja</SelectItem>
+                      <SelectItem value="high">High</SelectItem>
+                      <SelectItem value="medium">Medium</SelectItem>
+                      <SelectItem value="low">Low</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -224,7 +224,7 @@ export default function InitiativeDetail() {
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <Label className="text-xs text-slate-500">Progreso</Label>
+                  <Label className="text-xs text-slate-500">Progress</Label>
                   <span className="text-sm font-semibold text-slate-700">{form.progress}%</span>
                 </div>
                 <Slider
@@ -237,7 +237,7 @@ export default function InitiativeDetail() {
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs text-slate-500">Comentarios</Label>
+                <Label className="text-xs text-slate-500">Comments</Label>
                 <Textarea value={form.comments} onChange={(e) => setForm({ ...form, comments: e.target.value })} className="bg-white" />
               </div>
             </>
@@ -252,26 +252,26 @@ export default function InitiativeDetail() {
 
               {initiative.assigned_to && (
                 <div className="p-3 rounded-lg bg-indigo-50 border border-indigo-100">
-                  <p className="text-xs text-indigo-600 font-medium mb-1">Asignado a:</p>
+                  <p className="text-xs text-indigo-600 font-medium mb-1">Assigned to:</p>
                   <p className="text-sm text-indigo-800">{initiative.assigned_to}</p>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <p className="text-xs text-slate-400 uppercase tracking-wider">Acción</p>
+                <p className="text-xs text-slate-400 uppercase tracking-wider">Action</p>
                 <p className="text-sm text-slate-700 leading-relaxed">{initiative.action}</p>
               </div>
 
               {initiative.comments && (
                 <div className="space-y-1.5">
-                  <p className="text-xs text-slate-400 uppercase tracking-wider">Comentarios</p>
+                  <p className="text-xs text-slate-400 uppercase tracking-wider">Comments</p>
                   <p className="text-sm text-slate-600">{initiative.comments}</p>
                 </div>
               )}
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-xs text-slate-400 uppercase tracking-wider">Progreso</span>
+                  <span className="text-xs text-slate-400 uppercase tracking-wider">Progress</span>
                   <span className="text-sm font-semibold text-slate-700">{initiative.progress || 0}%</span>
                 </div>
                 <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -289,7 +289,7 @@ export default function InitiativeDetail() {
         <Card className="border-0 shadow-sm p-6 space-y-5">
           <div className="flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-indigo-500" />
-            <h2 className="text-sm font-semibold text-slate-700">Actualizaciones</h2>
+            <h2 className="text-sm font-semibold text-slate-700">Updates</h2>
           </div>
 
           <UpdateForm onSubmit={(note) => addUpdateMutation.mutate(note)} isSubmitting={addUpdateMutation.isPending} />
@@ -316,7 +316,7 @@ export default function InitiativeDetail() {
               ))}
             </div>
           ) : (
-            <p className="text-xs text-slate-400 text-center py-4">Aún no hay actualizaciones</p>
+            <p className="text-xs text-slate-400 text-center py-4">No updates yet</p>
           )}
         </Card>
       </div>
