@@ -111,8 +111,6 @@ export default function InitiativeDetail() {
     );
   }
 
-  const canEdit = !!currentUser;
-
   return (
     <div className="min-h-screen bg-slate-50/50">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -136,17 +134,15 @@ export default function InitiativeDetail() {
                 <h1 className="text-xl font-bold text-slate-800">{initiative.title}</h1>
               )}
             </div>
-            {canEdit && (
-              <Button
-                variant={editing ? "default" : "outline"}
-                size="sm"
-                onClick={editing ? handleSave : () => setEditing(true)}
-                disabled={updateMutation.isPending}
-                className={editing ? "bg-indigo-600 hover:bg-indigo-700" : ""}
-              >
-                {editing ? <><Save className="w-3.5 h-3.5 mr-1.5" /> Save</> : "Edit"}
-              </Button>
-            )}
+            <Button
+              variant={editing ? "default" : "outline"}
+              size="sm"
+              onClick={editing ? handleSave : () => setEditing(true)}
+              disabled={updateMutation.isPending}
+              className={editing ? "bg-indigo-600 hover:bg-indigo-700" : ""}
+            >
+              {editing ? <><Save className="w-3.5 h-3.5 mr-1.5" /> Save</> : "Edit"}
+            </Button>
           </div>
           <div className="flex flex-wrap gap-2">
             <StatusBadge status={initiative.status} />
@@ -296,11 +292,7 @@ export default function InitiativeDetail() {
             <h2 className="text-sm font-semibold text-slate-700">Updates</h2>
           </div>
 
-          {canEdit ? (
-            <UpdateForm onSubmit={(note) => addUpdateMutation.mutate(note)} isSubmitting={addUpdateMutation.isPending} />
-          ) : (
-            <p className="text-xs text-slate-400 text-center py-2">You must be logged in to add updates</p>
-          )}
+          <UpdateForm onSubmit={(note) => addUpdateMutation.mutate(note)} isSubmitting={addUpdateMutation.isPending} />
 
           {initiative.updates && initiative.updates.length > 0 ? (
             <div className="space-y-3 pt-2">
