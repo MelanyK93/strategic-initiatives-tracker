@@ -68,35 +68,49 @@ export default function Dashboard() {
       setIsExporting(true);
       const response = await base44.functions.invoke('exportSummary', { filters });
       const blob = new Blob([response.data], { type: 'application/pdf' });
-      
-      // Mobile-friendly download
-      if (navigator.userAgent.match(/iPhone|iPad|iPod|Android/i)) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          const base64data = reader.result;
-          const a = document.createElement('a');
-          a.href = base64data;
-          a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        };
-        reader.readAsDataURL(blob);
-      } else {
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        a.remove();
-      }
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      a.remove();
     } catch (error) {
       console.error('Error exporting PDF:', error);
     } finally {
       setIsExporting(false);
     }
+  };
+
+  const handleExportExcel = () => {
+    const STATUS_MAP = { not_started: 'Not Started', in_progress: 'In Progress', completed: 'Completed', at_risk: 'At Risk', blocked: 'Blocked' };
+    const PRIORITY_MAP = { high: 'High', medium: 'Medium', low: 'Low' };
+    const headers = ['Title', 'Action', 'Area', 'Country', 'Responsible', 'Status', 'Priority', 'Progress (%)', 'Timeline', 'Comments'];
+    const rows = filtered.map(i => [
+      i.title || '',
+      i.action || '',
+      i.area || '',
+      i.country || '',
+      i.responsible || '',
+      STATUS_MAP[i.status] || i.status || '',
+      PRIORITY_MAP[i.priority] || i.priority || '',
+      i.progress || 0,
+      i.timeline || '',
+      i.comments || ''
+    ]);
+    const csvContent = [headers, ...rows].map(row =>
+      row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+    ).join('\n');
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    a.remove();
   };
 
   if (isLoading) {
@@ -136,15 +150,27 @@ export default function Dashboard() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-slate-800">Summary - All Actions ({filtered.length})</h2>
-            <Button
-              onClick={handleExportPDF}
-              disabled={isExporting || filtered.length === 0}
-              size="sm"
-              className="bg-indigo-600 hover:bg-indigo-700"
-            >
-              <Download className="w-4 h-4 mr-2" />
-              {isExporting ? 'Generating...' : 'Download Summary PDF'}
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                onClick={handleExportExcel}
+                disabled={filtered.length === 0}
+                size="sm"
+                variant="outline"
+                className="border-emerald-600 text-emerald-700 hover:bg-emerald-50"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Download Excel
+              </Button>
+              <Button
+                onClick={handleExportPDF}
+                disabled={isExporting || filtered.length === 0}
+                size="sm"
+                className="bg-indigo-600 hover:bg-indigo-700"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                {isExporting ? 'Generating...' : 'Download PDF'}
+              </Button>
+            </div>
           </div>
 
           <FilterBar
