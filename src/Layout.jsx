@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Target, LayoutDashboard, Calendar, BarChart3, User, Users, Menu, X } from "lucide-react";
+import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";

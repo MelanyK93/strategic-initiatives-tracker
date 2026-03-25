@@ -64,6 +64,7 @@ export const PAGES = {
     "InitiativeDetail": InitiativeDetail,
     "ManageUsers": ManageUsers,
     "MyTasks": MyTasks,
+    "UserGuide": UserGuide,
 }
 
 export const pagesConfig = {
