@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
+import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
 import FilterBar from "@/components/initiatives/FilterBar";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
@@ -218,7 +219,7 @@ export default function Dashboard() {
                           </td>
                           <td className="px-4 py-3 text-sm text-slate-600">{initiative.area || "—"}</td>
                           <td className="px-4 py-3 text-sm text-slate-600">{initiative.country || "—"}</td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.responsible || "—"}</td>
+                          <td className="px-4 py-3 text-sm text-slate-600">{normalizeResponsible(initiative.responsible) || "—"}</td>
                           <td className="px-4 py-3">
                             <StatusBadge status={initiative.status} />
                           </td>
@@ -264,7 +265,7 @@ export default function Dashboard() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500">Responsible:</span>
-                        <span className="text-slate-700 font-medium">{initiative.responsible || "—"}</span>
+                        <span className="text-slate-700 font-medium">{normalizeResponsible(initiative.responsible) || "—"}</span>
                       </div>
                       <div className="flex justify-between items-center">
                         <span className="text-slate-500">Status:</span>
