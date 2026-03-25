@@ -236,7 +236,7 @@ export default function Dashboard() {
                               <span className="text-xs text-slate-500 min-w-[32px]">{initiative.progress || 0}%</span>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.timeline || "—"}</td>
+                          <td className="px-4 py-3 text-sm text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -288,7 +288,7 @@ export default function Dashboard() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-slate-500">Timeline:</span>
-                        <span className="text-slate-700 font-medium">{initiative.timeline || "—"}</span>
+                        <span className="text-slate-700 font-medium">{normalizeTimeline(initiative.timeline) || "—"}</span>
                       </div>
                     </div>
                   </Link>
