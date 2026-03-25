@@ -59,8 +59,6 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
-      <LayoutWrapper currentPageName="Minutas"><Minutas /></LayoutWrapper>
-      {/* explicit route outside pagesConfig loop */}
       <Route path="/Minutas" element={<LayoutWrapper currentPageName="Minutas"><Minutas /></LayoutWrapper>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
