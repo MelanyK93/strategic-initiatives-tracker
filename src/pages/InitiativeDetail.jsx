@@ -13,6 +13,7 @@ import { Slider } from "@/components/ui/slider";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArrowLeft, Save, MapPin, User, Clock, Building2, MessageSquare } from "lucide-react";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
+import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import UpdateForm from "@/components/initiatives/UpdateForm";
 import { format } from "date-fns";
 
@@ -246,7 +247,7 @@ export default function InitiativeDetail() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <InfoItem icon={Building2} label="Area" value={initiative.area} />
                 <InfoItem icon={MapPin} label="Country" value={initiative.country} />
-                <InfoItem icon={User} label="Responsible" value={initiative.responsible} />
+                <InfoItem icon={User} label="Responsible" value={normalizeResponsible(initiative.responsible)} />
                 <InfoItem icon={Clock} label="Timeline" value={initiative.timeline} />
               </div>
 
