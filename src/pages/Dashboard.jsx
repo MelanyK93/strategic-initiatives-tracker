@@ -9,6 +9,8 @@ import { createPageUrl } from "@/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
 import { format } from "date-fns";
+import { normalizeResponsible } from "@/lib/responsibleNormalizer";
+import { normalizeTimeline } from "@/components/gantt/GanttChart";
 import FilterBar from "@/components/initiatives/FilterBar";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 
