@@ -53,6 +53,7 @@ import Gantt from './pages/Gantt';
 import InitiativeDetail from './pages/InitiativeDetail';
 import ManageUsers from './pages/ManageUsers';
 import MyTasks from './pages/MyTasks';
+import UserGuide from './pages/UserGuide';
 import __Layout from './Layout.jsx';
 
 
