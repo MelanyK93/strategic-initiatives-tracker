@@ -33,6 +33,8 @@ export default function Dashboard() {
   const countries = useMemo(() => [...new Set(initiatives.map((i) => i.country).filter(Boolean))].sort(), [initiatives]);
   const timelines = useMemo(() => [...new Set(initiatives.map((i) => normalizeTimeline(i.timeline)).filter(Boolean))].sort(), [initiatives]);
 
+  const TIMELINE_ORDER = ["February", "Q1", "Q2", "S1", "S2", "Q3", "Q4", "Other"];
+
   const filtered = useMemo(() => {
     const result = initiatives.filter((i) => {
       const search = filters.search.toLowerCase();
@@ -50,11 +52,12 @@ export default function Dashboard() {
       return matchSearch && matchStatus && matchPriority && matchArea && matchCountry && matchTimeline;
     });
     
-    // Sort by timeline
     return result.sort((a, b) => {
-      const timelineA = a.timeline || "zzz";
-      const timelineB = b.timeline || "zzz";
-      return timelineA.localeCompare(timelineB);
+      const idxA = TIMELINE_ORDER.indexOf(normalizeTimeline(a.timeline) || "Other");
+      const idxB = TIMELINE_ORDER.indexOf(normalizeTimeline(b.timeline) || "Other");
+      const orderA = idxA === -1 ? 999 : idxA;
+      const orderB = idxB === -1 ? 999 : idxB;
+      return orderA - orderB;
     });
   }, [initiatives, filters]);
 
@@ -190,111 +193,162 @@ export default function Dashboard() {
             </div>
           ) : (
             <>
-              {/* Desktop Table */}
-              <div className="hidden lg:block bg-white rounded-xl border border-slate-200 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead className="bg-slate-50 border-b border-slate-200">
-                      <tr>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Title</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Area</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Country</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Responsible</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Status</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Priority</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Progress</th>
-                        <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Timeline</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {filtered.map((initiative) => (
-                        <tr key={initiative.id} className="hover:bg-slate-50 transition-colors">
-                          <td className="px-4 py-3">
-                            <Link 
-                              to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id}
-                              className="text-sm font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
-                            >
-                              {initiative.title}
-                            </Link>
-                          </td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.area || "—"}</td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{initiative.country || "—"}</td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{normalizeResponsible(initiative.responsible) || "—"}</td>
-                          <td className="px-4 py-3">
-                            <StatusBadge status={initiative.status} />
-                          </td>
-                          <td className="px-4 py-3">
-                            <PriorityBadge priority={initiative.priority} />
-                          </td>
-                          <td className="px-4 py-3">
-                            <div className="flex items-center gap-2">
-                              <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[80px]">
-                                <div
-                                  className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
-                                  style={{ width: `${initiative.progress || 0}%` }}
-                                />
-                              </div>
-                              <span className="text-xs text-slate-500 min-w-[32px]">{initiative.progress || 0}%</span>
-                            </div>
-                          </td>
-                          <td className="px-4 py-3 text-sm text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              {/* Mobile Cards */}
-              <div className="lg:hidden space-y-3">
-                {filtered.map((initiative) => (
-                  <Link
-                    key={initiative.id}
-                    to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id}
-                    className="block bg-white rounded-lg border border-slate-200 p-4 hover:shadow-md transition-shadow"
-                  >
-                    <h3 className="font-semibold text-slate-800 text-sm mb-2">{initiative.title}</h3>
-                    <div className="space-y-2 text-xs">
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Area:</span>
-                        <span className="text-slate-700 font-medium">{initiative.area || "—"}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Country:</span>
-                        <span className="text-slate-700 font-medium">{initiative.country || "—"}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Responsible:</span>
-                        <span className="text-slate-700 font-medium">{normalizeResponsible(initiative.responsible) || "—"}</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Status:</span>
-                        <StatusBadge status={initiative.status} />
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Priority:</span>
-                        <PriorityBadge priority={initiative.priority} />
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-slate-500">Progress:</span>
-                        <div className="flex items-center gap-2">
-                          <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[60px]">
-                            <div
-                              className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
-                              style={{ width: `${initiative.progress || 0}%` }}
-                            />
+              {/* Active Initiatives */}
+              {(() => {
+                const active = filtered.filter(i => i.status !== "completed");
+                const completed = filtered.filter(i => i.status === "completed");
+                return (
+                  <>
+                    {/* Active Section */}
+                    {active.length > 0 && (
+                      <div className="space-y-3">
+                        <h3 className="text-sm font-semibold text-slate-600 flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-indigo-500 inline-block"></span>
+                          Active ({active.length})
+                        </h3>
+                        {/* Desktop Table - Active */}
+                        <div className="hidden lg:block bg-white rounded-xl border border-slate-200 overflow-hidden">
+                          <div className="overflow-x-auto">
+                            <table className="w-full">
+                              <thead className="bg-slate-50 border-b border-slate-200">
+                                <tr>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Title</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Area</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Country</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Responsible</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Priority</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Progress</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Timeline</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-100">
+                                {active.map((initiative) => (
+                                  <tr key={initiative.id} className="hover:bg-slate-50 transition-colors">
+                                    <td className="px-4 py-3">
+                                      <Link to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id} className="text-sm font-medium text-indigo-600 hover:text-indigo-700 hover:underline">{initiative.title}</Link>
+                                    </td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{initiative.area || "—"}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{initiative.country || "—"}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{normalizeResponsible(initiative.responsible) || "—"}</td>
+                                    <td className="px-4 py-3"><StatusBadge status={initiative.status} /></td>
+                                    <td className="px-4 py-3"><PriorityBadge priority={initiative.priority} /></td>
+                                    <td className="px-4 py-3">
+                                      <div className="flex items-center gap-2">
+                                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[80px]">
+                                          <div className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style={{ width: `${initiative.progress || 0}%` }} />
+                                        </div>
+                                        <span className="text-xs text-slate-500 min-w-[32px]">{initiative.progress || 0}%</span>
+                                      </div>
+                                    </td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
                           </div>
-                          <span className="text-slate-600 font-medium">{initiative.progress || 0}%</span>
+                        </div>
+                        {/* Mobile Cards - Active */}
+                        <div className="lg:hidden space-y-3">
+                          {active.map((initiative) => (
+                            <Link key={initiative.id} to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id} className="block bg-white rounded-lg border border-slate-200 p-4 hover:shadow-md transition-shadow">
+                              <h3 className="font-semibold text-slate-800 text-sm mb-2">{initiative.title}</h3>
+                              <div className="space-y-2 text-xs">
+                                <div className="flex justify-between"><span className="text-slate-500">Area:</span><span className="text-slate-700 font-medium">{initiative.area || "—"}</span></div>
+                                <div className="flex justify-between"><span className="text-slate-500">Country:</span><span className="text-slate-700 font-medium">{initiative.country || "—"}</span></div>
+                                <div className="flex justify-between"><span className="text-slate-500">Responsible:</span><span className="text-slate-700 font-medium">{normalizeResponsible(initiative.responsible) || "—"}</span></div>
+                                <div className="flex justify-between items-center"><span className="text-slate-500">Status:</span><StatusBadge status={initiative.status} /></div>
+                                <div className="flex justify-between items-center"><span className="text-slate-500">Priority:</span><PriorityBadge priority={initiative.priority} /></div>
+                                <div className="flex justify-between items-center">
+                                  <span className="text-slate-500">Progress:</span>
+                                  <div className="flex items-center gap-2">
+                                    <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[60px]"><div className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style={{ width: `${initiative.progress || 0}%` }} /></div>
+                                    <span className="text-slate-600 font-medium">{initiative.progress || 0}%</span>
+                                  </div>
+                                </div>
+                                <div className="flex justify-between"><span className="text-slate-500">Timeline:</span><span className="text-slate-700 font-medium">{normalizeTimeline(initiative.timeline) || "—"}</span></div>
+                              </div>
+                            </Link>
+                          ))}
                         </div>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Timeline:</span>
-                        <span className="text-slate-700 font-medium">{normalizeTimeline(initiative.timeline) || "—"}</span>
+                    )}
+
+                    {/* Completed Section */}
+                    {completed.length > 0 && (
+                      <div className="space-y-3">
+                        <h3 className="text-sm font-semibold text-slate-600 flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                          Completed ({completed.length})
+                        </h3>
+                        {/* Desktop Table - Completed */}
+                        <div className="hidden lg:block bg-white rounded-xl border border-slate-200 overflow-hidden opacity-80">
+                          <div className="overflow-x-auto">
+                            <table className="w-full">
+                              <thead className="bg-slate-50 border-b border-slate-200">
+                                <tr>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Title</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Area</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Country</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Responsible</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Status</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Priority</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Progress</th>
+                                  <th className="px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Timeline</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-slate-100">
+                                {completed.map((initiative) => (
+                                  <tr key={initiative.id} className="hover:bg-slate-50 transition-colors">
+                                    <td className="px-4 py-3">
+                                      <Link to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id} className="text-sm font-medium text-indigo-600 hover:text-indigo-700 hover:underline">{initiative.title}</Link>
+                                    </td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{initiative.area || "—"}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{initiative.country || "—"}</td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{normalizeResponsible(initiative.responsible) || "—"}</td>
+                                    <td className="px-4 py-3"><StatusBadge status={initiative.status} /></td>
+                                    <td className="px-4 py-3"><PriorityBadge priority={initiative.priority} /></td>
+                                    <td className="px-4 py-3">
+                                      <div className="flex items-center gap-2">
+                                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[80px]"><div className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style={{ width: `${initiative.progress || 0}%` }} /></div>
+                                        <span className="text-xs text-slate-500 min-w-[32px]">{initiative.progress || 0}%</span>
+                                      </div>
+                                    </td>
+                                    <td className="px-4 py-3 text-sm text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        {/* Mobile Cards - Completed */}
+                        <div className="lg:hidden space-y-3">
+                          {completed.map((initiative) => (
+                            <Link key={initiative.id} to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id} className="block bg-white rounded-lg border border-slate-200 p-4 hover:shadow-md transition-shadow opacity-80">
+                              <h3 className="font-semibold text-slate-800 text-sm mb-2">{initiative.title}</h3>
+                              <div className="space-y-2 text-xs">
+                                <div className="flex justify-between"><span className="text-slate-500">Area:</span><span className="text-slate-700 font-medium">{initiative.area || "—"}</span></div>
+                                <div className="flex justify-between"><span className="text-slate-500">Country:</span><span className="text-slate-700 font-medium">{initiative.country || "—"}</span></div>
+                                <div className="flex justify-between"><span className="text-slate-500">Responsible:</span><span className="text-slate-700 font-medium">{normalizeResponsible(initiative.responsible) || "—"}</span></div>
+                                <div className="flex justify-between items-center"><span className="text-slate-500">Status:</span><StatusBadge status={initiative.status} /></div>
+                                <div className="flex justify-between items-center"><span className="text-slate-500">Priority:</span><PriorityBadge priority={initiative.priority} /></div>
+                                <div className="flex justify-between items-center">
+                                  <span className="text-slate-500">Progress:</span>
+                                  <div className="flex items-center gap-2">
+                                    <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[60px]"><div className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full" style={{ width: `${initiative.progress || 0}%` }} /></div>
+                                    <span className="text-slate-600 font-medium">{initiative.progress || 0}%</span>
+                                  </div>
+                                </div>
+                                <div className="flex justify-between"><span className="text-slate-500">Timeline:</span><span className="text-slate-700 font-medium">{normalizeTimeline(initiative.timeline) || "—"}</span></div>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+                    )}
+                  </>
+                );
+              })()}
             </>
           )}
         </div>

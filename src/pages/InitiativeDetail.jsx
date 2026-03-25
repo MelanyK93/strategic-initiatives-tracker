@@ -34,15 +34,18 @@ export default function InitiativeDetail() {
   const [form, setForm] = useState(null);
   const [editing, setEditing] = useState(false);
 
+  const TEAM_MEMBERS = [
+    "Leo Buque", "Gary Byrne", "Gavin Tierney", "Carlos Porragas",
+    "Leticia Berton", "Marco Jasso", "Alfonso Lozano", "Jose Angel de la Fuente",
+    "Lucas Ferreira", "Alexandre Arrelaro", "Nelson Oliveira", "Jose Mauro Bertolini",
+    "Vitor Semensato", "Gonzalo Rivero", "Carla Krauss", "Flor Porragas",
+    "Pat Jennings", "Leticia Oliveira", "Rikson Guerrero", "German Carrillo",
+    "Melany Enriquez",
+  ];
+
   const { data: currentUser } = useQuery({
     queryKey: ["currentUser"],
     queryFn: () => base44.auth.me(),
-  });
-
-  const { data: users = [] } = useQuery({
-    queryKey: ["users"],
-    queryFn: () => base44.entities.User.list(),
-    enabled: currentUser?.role === "admin",
   });
 
   useEffect(() => {
@@ -181,10 +184,8 @@ export default function InitiativeDetail() {
                     <SelectTrigger className="bg-white"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="none">Unassigned</SelectItem>
-                      {users.map((u) => (
-                        <SelectItem key={u.id} value={u.email}>
-                          {u.full_name || u.email}
-                        </SelectItem>
+                      {TEAM_MEMBERS.map((name) => (
+                        <SelectItem key={name} value={name}>{name}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
