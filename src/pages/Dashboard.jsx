@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
+import { normalizeTimeline } from "@/components/gantt/GanttChart";
 import FilterBar from "@/components/initiatives/FilterBar";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 
@@ -29,7 +30,7 @@ export default function Dashboard() {
 
   const areas = useMemo(() => [...new Set(initiatives.map((i) => i.area).filter(Boolean))].sort(), [initiatives]);
   const countries = useMemo(() => [...new Set(initiatives.map((i) => i.country).filter(Boolean))].sort(), [initiatives]);
-  const timelines = useMemo(() => [...new Set(initiatives.map((i) => i.timeline).filter(Boolean))].sort(), [initiatives]);
+  const timelines = useMemo(() => [...new Set(initiatives.map((i) => normalizeTimeline(i.timeline)).filter(Boolean))].sort(), [initiatives]);
 
   const filtered = useMemo(() => {
     const result = initiatives.filter((i) => {
@@ -44,7 +45,7 @@ export default function Dashboard() {
       const matchPriority = filters.priority === "all" || i.priority === filters.priority;
       const matchArea = filters.area === "all" || i.area === filters.area;
       const matchCountry = filters.country === "all" || i.country === filters.country;
-      const matchTimeline = filters.timeline === "all" || i.timeline === filters.timeline;
+      const matchTimeline = filters.timeline === "all" || normalizeTimeline(i.timeline) === filters.timeline;
       return matchSearch && matchStatus && matchPriority && matchArea && matchCountry && matchTimeline;
     });
     

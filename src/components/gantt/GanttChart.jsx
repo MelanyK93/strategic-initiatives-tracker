@@ -5,23 +5,32 @@ import { StatusBadge } from "@/components/initiatives/StatusBadge";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
+const TIMELINE_NORMALIZE = {
+  "Feb 28th": "February",
+  "Feb.": "February",
+  "IQ": "Q1",
+  "IIQ": "Q2",
+};
+
+export function normalizeTimeline(t) {
+  return TIMELINE_NORMALIZE[t] || t;
+}
+
 const PERIODS = {
-  "February": { order: 1, label: "Feb", color: "#818cf8" },
-  "Feb 28th": { order: 1.5, label: "Feb 28", color: "#818cf8" },
-  "Feb.": { order: 1, label: "Feb", color: "#818cf8" },
+  "February": { order: 1, label: "February", color: "#818cf8" },
   "Q1": { order: 2, label: "Q1", color: "#6366f1" },
-  "IQ": { order: 2, label: "Q1", color: "#6366f1" },
-  "IIQ": { order: 3, label: "Q2", color: "#4f46e5" },
   "Q2": { order: 3, label: "Q2", color: "#4f46e5" },
-  "S1": { order: 4, label: "S1", color: "#4338ca" },
-  "S2": { order: 5, label: "S2", color: "#3730a3" },
+  "Q3": { order: 4, label: "Q3", color: "#4338ca" },
+  "Q4": { order: 5, label: "Q4", color: "#3730a3" },
+  "S1": { order: 6, label: "S1", color: "#312e81" },
+  "S2": { order: 7, label: "S2", color: "#1e1b4b" },
 };
 
 export default function GanttChart({ initiatives }) {
   const grouped = useMemo(() => {
     const groups = {};
     initiatives.forEach((init) => {
-      const period = init.timeline || "Sin definir";
+      const period = normalizeTimeline(init.timeline || "Sin definir");
       if (!groups[period]) {
         groups[period] = [];
       }
