@@ -19,7 +19,7 @@ export default function Layout({ children, currentPageName }) {
     { name: "Calendar", icon: Calendar, label: "Calendar", roles: ["admin", "user"] },
     { name: "Gantt", icon: BarChart3, label: "Gantt", roles: ["admin", "user"] },
     { name: "UserGuide", icon: BookOpen, label: "Guide", roles: ["admin", "user"] },
-    { name: "Minutas", icon: ClipboardList, label: "Minutas", roles: ["admin", "user"] },
+    { name: "Minutas", icon: ClipboardList, label: "Meeting Summary", roles: ["admin", "user"] },
   ].filter((item) => !user || item.roles.includes(user.role));
 
   return (
