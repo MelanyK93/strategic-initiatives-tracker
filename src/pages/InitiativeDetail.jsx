@@ -172,8 +172,20 @@ export default function InitiativeDetail() {
                   <Input value={form.responsible} onChange={(e) => setForm({ ...form, responsible: e.target.value })} className="bg-white" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">Período</Label>
-                  <Input value={form.timeline} onChange={(e) => setForm({ ...form, timeline: e.target.value })} className="bg-white" />
+                  <Label className="text-xs text-slate-500">Timeline</Label>
+                  <Select value={form.timeline || ""} onValueChange={(v) => setForm({ ...form, timeline: v })}>
+                    <SelectTrigger className="bg-white"><SelectValue placeholder="Select timeline" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="February">February</SelectItem>
+                      <SelectItem value="Q1">Q1</SelectItem>
+                      <SelectItem value="Q2">Q2</SelectItem>
+                      <SelectItem value="S1">S1</SelectItem>
+                      <SelectItem value="S2">S2</SelectItem>
+                      <SelectItem value="Q3">Q3</SelectItem>
+                      <SelectItem value="Q4">Q4</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
@@ -250,6 +262,9 @@ export default function InitiativeDetail() {
                 <InfoItem icon={MapPin} label="Country" value={initiative.country} />
                 <InfoItem icon={User} label="Responsible" value={normalizeResponsible(initiative.responsible)} />
                 <InfoItem icon={Clock} label="Timeline" value={initiative.timeline} />
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <InfoItem icon={Clock} label="Date Added" value={initiative.created_date ? format(new Date(initiative.created_date), "dd MMM yyyy") : "—"} />
               </div>
 
               {initiative.assigned_to && (
