@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
+import CreateInitiativeModal from "@/components/initiatives/CreateInitiativeModal";
 import { format } from "date-fns";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
@@ -16,6 +17,7 @@ import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge
 
 export default function Dashboard() {
   const [isExporting, setIsExporting] = useState(false);
+  const [showCreate, setShowCreate] = useState(false);
   const [filters, setFilters] = useState({
     search: "",
     status: "all",
@@ -159,6 +161,13 @@ export default function Dashboard() {
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold text-slate-800">Summary - All Actions ({filtered.length})</h2>
             <div className="flex gap-2">
+              <Button
+                onClick={() => setShowCreate(true)}
+                size="sm"
+                className="bg-indigo-600 hover:bg-indigo-700"
+              >
+                + New Action
+              </Button>
               <Button
                 onClick={handleExportExcel}
                 disabled={filtered.length === 0}
@@ -339,6 +348,7 @@ export default function Dashboard() {
           )}
         </div>
       </div>
+      {showCreate && <CreateInitiativeModal onClose={() => setShowCreate(false)} />}
     </div>
   );
 }
