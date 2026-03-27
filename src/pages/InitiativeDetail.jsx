@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Save, MapPin, User, Clock, Building2, MessageSquare } from "lucide-react";
+import { ArrowLeft, Save, MapPin, User, Clock, Building2, MessageSquare, Trash2 } from "lucide-react";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import UpdateForm from "@/components/initiatives/UpdateForm";
@@ -65,6 +65,20 @@ export default function InitiativeDetail() {
       });
     }
   }, [initiative]);
+
+  const deleteMutation = useMutation({
+    mutationFn: () => base44.entities.Initiative.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+      window.location.href = "/Dashboard";
+    },
+  });
+
+  const handleDelete = () => {
+    if (window.confirm("Are you sure you want to delete this action? This cannot be undone.")) {
+      deleteMutation.mutate();
+    }
+  };
 
   const updateMutation = useMutation({
     mutationFn: (data) => base44.entities.Initiative.update(id, data),
@@ -138,6 +152,15 @@ export default function InitiativeDetail() {
                 <h1 className="text-xl font-bold text-slate-800">{initiative.title}</h1>
               )}
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleDelete}
+              disabled={deleteMutation.isPending}
+              className="border-red-200 text-red-500 hover:bg-red-50 hover:text-red-600"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </Button>
             <Button
               variant={editing ? "default" : "outline"}
               size="sm"
