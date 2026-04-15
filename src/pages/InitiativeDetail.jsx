@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, Save, MapPin, User, Clock, Building2, MessageSquare, Trash2 } from "lucide-react";
+import { ArrowLeft, Save, MapPin, User, Clock, Building2, MessageSquare, Trash2, Pencil, X, Check } from "lucide-react";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import UpdateForm from "@/components/initiatives/UpdateForm";
@@ -89,6 +89,9 @@ export default function InitiativeDetail() {
     },
   });
 
+  const [editingUpdateIdx, setEditingUpdateIdx] = useState(null);
+  const [editingUpdateText, setEditingUpdateText] = useState("");
+
   const addUpdateMutation = useMutation({
     mutationFn: async (note) => {
       const user = await base44.auth.me();
@@ -102,6 +105,29 @@ export default function InitiativeDetail() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["initiative", id] });
       queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+    },
+  });
+
+  const saveUpdateEdit = useMutation({
+    mutationFn: async (realIdx) => {
+      const updates = [...(initiative.updates || [])];
+      updates[realIdx] = { ...updates[realIdx], note: editingUpdateText };
+      return base44.entities.Initiative.update(id, { updates });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiative", id] });
+      setEditingUpdateIdx(null);
+      setEditingUpdateText("");
+    },
+  });
+
+  const deleteUpdate = useMutation({
+    mutationFn: async (realIdx) => {
+      const updates = (initiative.updates || []).filter((_, i) => i !== realIdx);
+      return base44.entities.Initiative.update(id, { updates });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiative", id] });
     },
   });
 
@@ -336,24 +362,75 @@ export default function InitiativeDetail() {
 
           {initiative.updates && initiative.updates.length > 0 ? (
             <div className="space-y-3 pt-2">
-              {[...initiative.updates].reverse().map((update, idx) => (
-                <div key={idx} className="flex gap-3 p-3 rounded-lg bg-slate-50">
-                  <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <span className="text-xs font-semibold text-indigo-600">
-                      {(update.author || "A")[0].toUpperCase()}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-slate-700">{update.author}</span>
-                      <span className="text-[10px] text-slate-400">
-                        {update.date ? format(new Date(update.date), "dd MMM yyyy, HH:mm") : ""}
+              {[...initiative.updates].map((update, reversedIdx) => {
+                const realIdx = initiative.updates.length - 1 - reversedIdx;
+                const isEditingThis = editingUpdateIdx === realIdx;
+                return (
+                  <div key={reversedIdx} className="flex gap-3 p-3 rounded-lg bg-slate-50">
+                    <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <span className="text-xs font-semibold text-indigo-600">
+                        {(update.author || "A")[0].toUpperCase()}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-600 mt-1">{update.note}</p>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-semibold text-slate-700">{update.author}</span>
+                          <span className="text-[10px] text-slate-400">
+                            {update.date ? format(new Date(update.date), "dd MMM yyyy, HH:mm") : ""}
+                          </span>
+                        </div>
+                        <div className="flex gap-1">
+                          {isEditingThis ? (
+                            <>
+                              <button
+                                onClick={() => saveUpdateEdit.mutate(realIdx)}
+                                className="text-emerald-600 hover:text-emerald-700 p-1"
+                                title="Guardar"
+                              >
+                                <Check className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => { setEditingUpdateIdx(null); setEditingUpdateText(""); }}
+                                className="text-slate-400 hover:text-slate-600 p-1"
+                                title="Cancelar"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                onClick={() => { setEditingUpdateIdx(realIdx); setEditingUpdateText(update.note); }}
+                                className="text-slate-400 hover:text-indigo-600 p-1"
+                                title="Editar"
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => { if (window.confirm("¿Eliminar este update?")) deleteUpdate.mutate(realIdx); }}
+                                className="text-slate-400 hover:text-red-500 p-1"
+                                title="Eliminar"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                      {isEditingThis ? (
+                        <Textarea
+                          value={editingUpdateText}
+                          onChange={(e) => setEditingUpdateText(e.target.value)}
+                          className="mt-2 bg-white text-sm min-h-[60px]"
+                        />
+                      ) : (
+                        <p className="text-sm text-slate-600 mt-1">{update.note}</p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              }).reverse()}
             </div>
           ) : (
             <p className="text-xs text-slate-400 text-center py-4">No updates yet</p>

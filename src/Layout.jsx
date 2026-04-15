@@ -5,6 +5,7 @@ import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen,
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import ChatWidget from "@/components/ChatWidget";
 
 export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -96,6 +97,7 @@ export default function Layout({ children, currentPageName }) {
         )}
       </header>
       <main>{children}</main>
+      <ChatWidget />
     </div>
   );
 }
