@@ -38,7 +38,8 @@ export default function Minutas() {
 
   const getMinutasForDay = (day) =>
     minutas.filter((m) => {
-      try { return m.date && isSameDay(parseISO(m.date), day); } catch { return false; }
+      if (!m || !m.date || typeof m.date !== "string") return false;
+      try { return isSameDay(parseISO(m.date), day); } catch { return false; }
     });
 
   const selectedMinutas = selectedDate ? getMinutasForDay(selectedDate) : [];
@@ -219,7 +220,7 @@ export default function Minutas() {
               </div>
             ) : (
               <div className="space-y-5">
-                {selectedMinutas.map((m) => (
+                {selectedMinutas.filter((m) => m && m.id).map((m) => (
                   <MinutaCard key={m.id} minuta={m} onDownload={handleDownloadPDF} />
                 ))}
               </div>
