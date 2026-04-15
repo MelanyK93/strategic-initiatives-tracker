@@ -37,7 +37,9 @@ export default function Minutas() {
   const startPadding = getDay(startOfMonth(currentMonth));
 
   const getMinutasForDay = (day) =>
-    minutas.filter((m) => m.date && isSameDay(parseISO(m.date), day));
+    minutas.filter((m) => {
+      try { return m.date && isSameDay(parseISO(m.date), day); } catch { return false; }
+    });
 
   const selectedMinutas = selectedDate ? getMinutasForDay(selectedDate) : [];
 
@@ -133,8 +135,8 @@ export default function Minutas() {
             </div>
 
             <div className="grid grid-cols-7 mb-1">
-              {["S","M","T","W","T","F","S"].map((d, i) => (
-                <div key={i} className="text-center text-[9px] font-medium text-slate-400 py-0.5">{d}</div>
+              {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d) => (
+                <div key={d} className="text-center text-[9px] font-medium text-slate-400 py-0.5">{d[0]}</div>
               ))}
             </div>
 
@@ -244,7 +246,7 @@ function MinutaCard({ minuta, onDownload }) {
       </div>
 
       <div className="p-6 space-y-6">
-        {minuta.decisions?.length > 0 && (
+        {Array.isArray(minuta.decisions) && minuta.decisions.length > 0 && (
           <div>
             <h4 className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-3">Decisions</h4>
             <ul className="space-y-2">
@@ -258,7 +260,7 @@ function MinutaCard({ minuta, onDownload }) {
           </div>
         )}
 
-        {minuta.open_questions?.length > 0 && (
+        {Array.isArray(minuta.open_questions) && minuta.open_questions.length > 0 && (
           <div>
             <h4 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">Open Questions</h4>
             <ul className="space-y-2">
