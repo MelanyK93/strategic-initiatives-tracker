@@ -76,7 +76,7 @@ export default function Minutas() {
 
     // Header
     addText(minuta.title, 16, true, [60, 80, 200]);
-    addText(format(parseISO(minuta.date), "MMMM d, yyyy"), 11, false, [100, 100, 120]);
+    addText(minuta.date ? format(parseISO(minuta.date), "MMMM d, yyyy") : "", 11, false, [100, 100, 120]);
     y += 4;
 
     if (minuta.decisions?.length > 0) {
@@ -238,7 +238,7 @@ function MinutaCard({ minuta, onDownload }) {
       <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50">
         <div>
           <h3 className="font-bold text-slate-800 text-base">{minuta.title}</h3>
-          <p className="text-xs text-slate-400 mt-0.5">{format(parseISO(minuta.date), "MMMM d, yyyy")}</p>
+          <p className="text-xs text-slate-400 mt-0.5">{minuta.date ? format(parseISO(minuta.date), "MMMM d, yyyy") : ""}</p>
         </div>
         <Button size="sm" variant="outline" onClick={() => onDownload(minuta)} className="text-xs gap-1.5 border-indigo-200 text-indigo-600 hover:bg-indigo-50">
           <Download className="w-3.5 h-3.5" /> Download PDF
