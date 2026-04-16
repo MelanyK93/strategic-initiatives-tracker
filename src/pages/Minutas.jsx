@@ -14,8 +14,8 @@ import { jsPDF } from "jspdf";
 export default function Minutas() {
   const queryClient = useQueryClient();
   const today = new Date();
-  const [currentMonth, setCurrentMonth] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
-  const [selectedDate, setSelectedDate] = useState(today);
+  const [currentMonth, setCurrentMonth] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
+  const [selectedDate, setSelectedDate] = useState(() => today);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({ title: "", decisions: "", open_questions: "", agenda_notes: "" });
 
@@ -142,21 +142,23 @@ export default function Minutas() {
             </div>
 
             <div className="grid grid-cols-7 gap-0.5">
-              {[...Array(startPadding)].map((_, i) => <div key={`pad-${i}`} />)}
-              {days.map((day) => {
+              {Array.from({ length: startPadding }, (_, i) => <div key={`pad-${i}`} />)}
+              {days.map((day, idx) => {
+                if (!day || !(day instanceof Date) || isNaN(day.getTime())) return <div key={`invalid-${idx}`} />;
                 const hasMins = getMinutasForDay(day).length > 0;
-                const isSelected = selectedDate && isSameDay(day, selectedDate);
+                const isSelected = selectedDate instanceof Date && !isNaN(selectedDate.getTime()) && isSameDay(day, selectedDate);
                 const isToday = isSameDay(day, today);
+                const label = format(day, "d");
                 return (
                   <button
-                    key={day.toISOString()}
+                    key={`day-${idx}`}
                     onClick={() => { setSelectedDate(day); setShowForm(false); }}
                     className={cn(
                       "relative flex flex-col items-center justify-center h-7 w-full rounded text-[11px] transition-colors",
                       isSelected ? "bg-indigo-600 text-white" : isToday ? "bg-indigo-50 text-indigo-700 font-semibold" : "hover:bg-slate-50 text-slate-600"
                     )}
                   >
-                    {format(day, "d")}
+                    {label}
                     {hasMins && <span className={cn("absolute bottom-0.5 w-1 h-1 rounded-full", isSelected ? "bg-white" : "bg-indigo-400")} />}
                   </button>
                 );
