@@ -9,6 +9,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
 import Minutas from './pages/Minutas';
+import Reminders from './pages/Reminders';
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
 const MainPage = mainPageKey ? Pages[mainPageKey] : <></>;
@@ -60,6 +61,7 @@ const AuthenticatedApp = () => {
         />
       ))}
       <Route path="/Minutas" element={<LayoutWrapper currentPageName="Minutas"><Minutas /></LayoutWrapper>} />
+      <Route path="/Reminders" element={<LayoutWrapper currentPageName="Reminders"><Reminders /></LayoutWrapper>} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

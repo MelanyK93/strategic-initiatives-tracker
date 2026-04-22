@@ -292,7 +292,7 @@ export default function InitiativeDetail() {
                 </div>
                 <Slider
                   value={[form.progress]}
-                  onValueChange={([v]) => setForm({ ...form, progress: v })}
+                  onValueChange={([v]) => setForm({ ...form, progress: v, status: v === 100 ? "completed" : (form.status === "completed" && v < 100 ? "in_progress" : form.status) })}
                   max={100}
                   step={5}
                   className="mt-1"
