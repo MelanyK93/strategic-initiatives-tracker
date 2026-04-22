@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
+import PerformanceCharts from "@/components/dashboard/PerformanceCharts";
 import CreateInitiativeModal from "@/components/initiatives/CreateInitiativeModal";
 import { format } from "date-fns";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
@@ -155,6 +156,9 @@ export default function Dashboard() {
           <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
           <StatCard label="At Risk" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
         </div>
+
+        {/* Performance Charts */}
+        <PerformanceCharts initiatives={initiatives} />
 
         {/* Filters & Table */}
         <div className="space-y-4">
