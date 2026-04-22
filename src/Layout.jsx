@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen, ClipboardList, Bell } from "lucide-react";
+import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -21,7 +21,7 @@ export default function Layout({ children, currentPageName }) {
     { name: "Gantt", icon: BarChart3, label: "Gantt", roles: ["admin", "user"] },
     { name: "UserGuide", icon: BookOpen, label: "Guide", roles: ["admin", "user"] },
     { name: "Minutas", icon: ClipboardList, label: "Meeting Summary", roles: ["admin", "user"] },
-    { name: "Reminders", icon: Bell, label: "Reminders", roles: ["admin"] },
+
   ].filter((item) => !user || item.roles.includes(user.role));
 
   return (
