@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Bell, Send, Mail, Users, CheckCircle2, Clock, AlertTriangle } from "lucide-react";
+import { Bell, Send, Mail, Users, CheckCircle2, Clock, AlertTriangle, MessageSquareShare } from "lucide-react";
 import { format } from "date-fns";
 
 export default function Reminders() {
@@ -39,6 +39,68 @@ export default function Reminders() {
   const [sent, setSent] = useState([]);
   const [sending, setSending] = useState(false);
   const [successMsg, setSuccessMsg] = useState("");
+
+  // Teams state
+  const [teams, setTeams] = useState([]);
+  const [channels, setChannels] = useState([]);
+  const [teamsForm, setTeamsForm] = useState({ teamId: "", channelId: "", message: "" });
+  const [loadingTeams, setLoadingTeams] = useState(false);
+  const [loadingChannels, setLoadingChannels] = useState(false);
+  const [sendingTeams, setSendingTeams] = useState(false);
+  const [teamsSuccess, setTeamsSuccess] = useState("");
+  const [teamsError, setTeamsError] = useState("");
+
+  const loadTeams = async () => {
+    setLoadingTeams(true);
+    setTeamsError("");
+    try {
+      const res = await base44.functions.invoke("teamsMessage", { action: "getTeams" });
+      setTeams(res.data.teams || []);
+    } catch (e) {
+      setTeamsError("Could not load Teams. Make sure the connector is authorized.");
+    } finally {
+      setLoadingTeams(false);
+    }
+  };
+
+  const loadChannels = async (teamId) => {
+    setLoadingChannels(true);
+    setChannels([]);
+    setTeamsForm((f) => ({ ...f, channelId: "" }));
+    try {
+      const res = await base44.functions.invoke("teamsMessage", { action: "getChannels", teamId });
+      setChannels(res.data.channels || []);
+    } catch (e) {
+      setTeamsError("Could not load channels.");
+    } finally {
+      setLoadingChannels(false);
+    }
+  };
+
+  const handleSendTeams = async () => {
+    if (!teamsForm.teamId || !teamsForm.channelId || !teamsForm.message.trim()) return;
+    setSendingTeams(true);
+    setTeamsError("");
+    try {
+      const initiatives_summary = initiatives
+        .map((i) => `• <b>${i.title}</b> — ${i.status?.replace("_", " ")} (${i.progress || 0}%)`)
+        .join("<br/>");
+      const fullMessage = `<b>📊 LATAM Action Plan 2026 – Status Update</b><br/><br/>${teamsForm.message}<br/><br/>${initiatives_summary}`;
+      await base44.functions.invoke("teamsMessage", {
+        action: "sendMessage",
+        teamId: teamsForm.teamId,
+        channelId: teamsForm.channelId,
+        message: fullMessage,
+      });
+      setTeamsSuccess("Message sent to Teams channel!");
+      setTeamsForm((f) => ({ ...f, message: "" }));
+      setTimeout(() => setTeamsSuccess(""), 4000);
+    } catch (e) {
+      setTeamsError("Failed to send message to Teams.");
+    } finally {
+      setSendingTeams(false);
+    }
+  };
 
   if (!currentUser) return null;
   if (currentUser.role !== "admin") {
@@ -239,6 +301,91 @@ export default function Reminders() {
             <Send className="w-4 h-4 mr-2" />
             {sending ? "Sending..." : "Send Message"}
           </Button>
+        </Card>
+
+        {/* Microsoft Teams */}
+        <Card className="border-0 shadow-sm p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <MessageSquareShare className="w-4 h-4 text-violet-600" />
+              <p className="text-sm font-semibold text-slate-700">Send to Microsoft Teams Channel</p>
+            </div>
+            {teams.length === 0 && (
+              <Button size="sm" variant="outline" onClick={loadTeams} disabled={loadingTeams}>
+                {loadingTeams ? "Loading..." : "Load Teams"}
+              </Button>
+            )}
+          </div>
+
+          {teams.length > 0 && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Team</Label>
+                  <Select
+                    value={teamsForm.teamId}
+                    onValueChange={(v) => { setTeamsForm((f) => ({ ...f, teamId: v })); loadChannels(v); }}
+                  >
+                    <SelectTrigger className="bg-white"><SelectValue placeholder="Select a team" /></SelectTrigger>
+                    <SelectContent>
+                      {teams.map((t) => <SelectItem key={t.id} value={t.id}>{t.displayName}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-1.5">
+                  <Label className="text-xs text-slate-500">Channel</Label>
+                  <Select
+                    value={teamsForm.channelId}
+                    onValueChange={(v) => setTeamsForm((f) => ({ ...f, channelId: v }))}
+                    disabled={loadingChannels || channels.length === 0}
+                  >
+                    <SelectTrigger className="bg-white">
+                      <SelectValue placeholder={loadingChannels ? "Loading..." : "Select a channel"} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {channels.map((c) => <SelectItem key={c.id} value={c.id}>{c.displayName}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label className="text-xs text-slate-500">Message header (initiative list will be appended automatically)</Label>
+                <Textarea
+                  value={teamsForm.message}
+                  onChange={(e) => setTeamsForm((f) => ({ ...f, message: e.target.value }))}
+                  placeholder="e.g. Here's our weekly status update for LATAM Action Plan 2026..."
+                  className="bg-white min-h-[80px]"
+                />
+              </div>
+
+              {teamsError && (
+                <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+                  <AlertTriangle className="w-4 h-4" /> {teamsError}
+                </div>
+              )}
+              {teamsSuccess && (
+                <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
+                  <CheckCircle2 className="w-4 h-4" /> {teamsSuccess}
+                </div>
+              )}
+
+              <Button
+                onClick={handleSendTeams}
+                disabled={sendingTeams || !teamsForm.teamId || !teamsForm.channelId || !teamsForm.message.trim()}
+                className="w-full bg-violet-600 hover:bg-violet-700"
+              >
+                <MessageSquareShare className="w-4 h-4 mr-2" />
+                {sendingTeams ? "Sending to Teams..." : "Send Initiative Status to Teams"}
+              </Button>
+            </div>
+          )}
+
+          {teamsError && teams.length === 0 && (
+            <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm">
+              <AlertTriangle className="w-4 h-4" /> {teamsError}
+            </div>
+          )}
         </Card>
 
         {/* Send log */}
