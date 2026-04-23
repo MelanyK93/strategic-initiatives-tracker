@@ -144,7 +144,7 @@ export default function Dashboard() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold text-slate-800">LATAM Action Plan 2026</h1>
-          <p className="text-sm text-slate-500 mt-1">LT Meeting Salvador — Strategic Initiatives Tracking</p>
+          <p className="text-sm text-slate-500 mt-1">Strategic Initiatives Tracking LATAM</p>
         </div>
 
         {/* Stats */}

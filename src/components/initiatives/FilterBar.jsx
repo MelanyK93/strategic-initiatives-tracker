@@ -91,7 +91,7 @@ export default function FilterBar({ filters, setFilters, areas, countries, timel
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All Timelines</SelectItem>
-            {timelines.map((t) => (
+            {["February", "Q1", "Q2", "Q3", "Q4", "S1", "S2"].map((t) => (
               <SelectItem key={t} value={t}>{t}</SelectItem>
             ))}
           </SelectContent>
