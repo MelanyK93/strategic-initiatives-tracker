@@ -97,7 +97,7 @@ export default function InitiativeDetail() {
       const user = await base44.auth.me();
       const updates = [...(initiative.updates || []), {
         date: new Date().toISOString(),
-        author: user?.full_name || user?.email || "Anónimo",
+        author: user?.full_name || user?.email || "Anonymous",
         note,
       }];
       return base44.entities.Initiative.update(id, { updates });
@@ -209,15 +209,15 @@ export default function InitiativeDetail() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">Área</Label>
+                  <Label className="text-xs text-slate-500">Area</Label>
                   <Input value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="bg-white" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">País / Región</Label>
+                  <Label className="text-xs text-slate-500">Country / Region</Label>
                   <Input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="bg-white" />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-slate-500">Responsable(s)</Label>
+                  <Label className="text-xs text-slate-500">Responsible(s)</Label>
                   <Input value={form.responsible} onChange={(e) => setForm({ ...form, responsible: e.target.value })} className="bg-white" />
                 </div>
                 <div className="space-y-1.5">
@@ -386,14 +386,14 @@ export default function InitiativeDetail() {
                               <button
                                 onClick={() => saveUpdateEdit.mutate(realIdx)}
                                 className="text-emerald-600 hover:text-emerald-700 p-1"
-                                title="Guardar"
+                                title="Save"
                               >
                                 <Check className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => { setEditingUpdateIdx(null); setEditingUpdateText(""); }}
                                 className="text-slate-400 hover:text-slate-600 p-1"
-                                title="Cancelar"
+                                title="Cancel"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -403,14 +403,14 @@ export default function InitiativeDetail() {
                               <button
                                 onClick={() => { setEditingUpdateIdx(realIdx); setEditingUpdateText(update.note); }}
                                 className="text-slate-400 hover:text-indigo-600 p-1"
-                                title="Editar"
+                                title="Edit"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
                               </button>
                               <button
-                                onClick={() => { if (window.confirm("¿Eliminar este update?")) deleteUpdate.mutate(realIdx); }}
+                                onClick={() => { if (window.confirm("Delete this update?")) deleteUpdate.mutate(realIdx); }}
                                 className="text-slate-400 hover:text-red-500 p-1"
-                                title="Eliminar"
+                                title="Delete"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>

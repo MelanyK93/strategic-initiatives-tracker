@@ -12,7 +12,7 @@ function InitiativeRow({ initiative, showAlert }) {
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
           {showAlert && (
-            <span title="Sin actualizar — progreso 0%" className="flex-shrink-0">
+            <span title="Not updated — 0% progress" className="flex-shrink-0">
               <AlertCircle className="w-4 h-4 text-amber-500" />
             </span>
           )}
@@ -62,12 +62,12 @@ function InitiativeCard({ initiative, showAlert }) {
         <h3 className="font-semibold text-slate-800 text-sm">{initiative.title}</h3>
       </div>
       {showAlert && (
-        <p className="text-xs text-amber-700 font-medium mb-2">⚠️ Sin actualizar — progreso en 0%</p>
+        <p className="text-xs text-amber-700 font-medium mb-2">⚠️ Not updated — 0% progress</p>
       )}
       <div className="space-y-2 text-xs">
-        <div className="flex justify-between"><span className="text-slate-500">Área:</span><span className="text-slate-700 font-medium">{initiative.area || "—"}</span></div>
-        <div className="flex justify-between"><span className="text-slate-500">Responsable:</span><span className="text-slate-700 font-medium">{normalizeResponsible(initiative.responsible) || "—"}</span></div>
-        <div className="flex justify-between items-center"><span className="text-slate-500">Estatus:</span><StatusBadge status={initiative.status} /></div>
+        <div className="flex justify-between"><span className="text-slate-500">Area:</span><span className="text-slate-700 font-medium">{initiative.area || "—"}</span></div>
+        <div className="flex justify-between"><span className="text-slate-500">Responsible:</span><span className="text-slate-700 font-medium">{normalizeResponsible(initiative.responsible) || "—"}</span></div>
+        <div className="flex justify-between items-center"><span className="text-slate-500">Status:</span><StatusBadge status={initiative.status} /></div>
         <div className="flex justify-between"><span className="text-slate-500">Timeline:</span><span className="text-slate-700 font-medium">{normalizeTimeline(initiative.timeline) || "—"}</span></div>
       </div>
     </Link>
@@ -142,10 +142,10 @@ export default function MonthGroup({ month, items, defaultOpen = true }) {
         {zeroCount > 0 && (
           <span className="flex items-center gap-1 text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
             <AlertCircle className="w-3 h-3" />
-            {zeroCount} sin actualizar
+            {zeroCount} not updated
           </span>
         )}
-        <span className="text-xs text-slate-400">{items.length} acción{items.length !== 1 ? "es" : ""}</span>
+        <span className="text-xs text-slate-400">{items.length} action{items.length !== 1 ? "s" : ""}</span>
       </button>
 
       {open && (
@@ -154,9 +154,9 @@ export default function MonthGroup({ month, items, defaultOpen = true }) {
             <div className="space-y-2">
               <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 inline-block" />
-                Activas ({active.length})
+                Active ({active.length})
                 {active.filter(i => !i.progress || i.progress === 0).length > 0 && (
-                  <span className="ml-1 text-amber-600">— {active.filter(i => !i.progress || i.progress === 0).length} sin actualizar aparecen primero</span>
+                  <span className="ml-1 text-amber-600">— {active.filter(i => !i.progress || i.progress === 0).length} not updated shown first</span>
                 )}
               </p>
               <InitiativeTable items={active} />
@@ -166,7 +166,7 @@ export default function MonthGroup({ month, items, defaultOpen = true }) {
             <div className="space-y-2">
               <p className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
-                Completadas ({completed.length})
+                Completed ({completed.length})
               </p>
               <div className="opacity-80">
                 <InitiativeTable items={completed} />

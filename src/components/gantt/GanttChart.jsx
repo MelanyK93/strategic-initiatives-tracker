@@ -30,7 +30,7 @@ export default function GanttChart({ initiatives }) {
   const grouped = useMemo(() => {
     const groups = {};
     initiatives.forEach((init) => {
-      const period = normalizeTimeline(init.timeline || "Sin definir");
+      const period = normalizeTimeline(init.timeline || "Undefined");
       if (!groups[period]) {
         groups[period] = [];
       }
@@ -49,7 +49,7 @@ export default function GanttChart({ initiatives }) {
 
   return (
     <Card className="border-0 shadow-sm p-6 overflow-x-auto">
-      <h2 className="text-lg font-semibold text-slate-800 mb-6">Diagrama de Gantt</h2>
+      <h2 className="text-lg font-semibold text-slate-800 mb-6">Gantt Chart</h2>
       
       <div className="min-w-[800px]">
         {/* Timeline header */}
@@ -61,7 +61,7 @@ export default function GanttChart({ initiatives }) {
               style={{ minWidth: "120px" }}
             >
               <div className="text-xs font-semibold text-slate-600 mb-1">{group.config.label}</div>
-              <div className="text-[10px] text-slate-400">{group.items.length} iniciativas</div>
+              <div className="text-[10px] text-slate-400">{group.items.length} initiatives</div>
             </div>
           ))}
         </div>
@@ -107,7 +107,7 @@ export default function GanttChart({ initiatives }) {
 
         {/* Legend */}
         <div className="flex flex-wrap gap-3 mt-6 pt-4 border-t border-slate-200">
-          <div className="text-xs text-slate-500 font-medium">Períodos:</div>
+          <div className="text-xs text-slate-500 font-medium">Periods:</div>
           {grouped.map((group, idx) => (
             <div key={idx} className="flex items-center gap-1.5">
               <div
