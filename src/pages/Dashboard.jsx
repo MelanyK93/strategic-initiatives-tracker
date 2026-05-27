@@ -9,6 +9,8 @@ import StatCard from "@/components/dashboard/StatCard";
 import PerformanceCharts from "@/components/dashboard/PerformanceCharts";
 import MonthGroup from "@/components/dashboard/MonthGroup";
 import CreateInitiativeModal from "@/components/initiatives/CreateInitiativeModal";
+import AreaHealthCards from "@/components/dashboard/AreaHealthCards";
+import GlobalProgressBar from "@/components/dashboard/GlobalProgressBar";
 import { format } from "date-fns";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
@@ -147,6 +149,9 @@ export default function Dashboard() {
           <p className="text-sm text-slate-500 mt-1">Strategic Initiatives Tracking LATAM</p>
         </div>
 
+        {/* Global Progress */}
+        <GlobalProgressBar initiatives={initiatives} />
+
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard label="Total" value={stats.total} icon={Target} color="bg-indigo-500" />
@@ -154,6 +159,9 @@ export default function Dashboard() {
           <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
           <StatCard label="At Risk" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
         </div>
+
+        {/* Area Health */}
+        <AreaHealthCards initiatives={initiatives} />
 
         {/* Performance Charts */}
         <PerformanceCharts initiatives={initiatives} />

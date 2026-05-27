@@ -1,12 +1,43 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ChevronDown, ChevronRight, AlertCircle } from "lucide-react";
+import { ChevronDown, ChevronRight, AlertCircle, Check } from "lucide-react";
 import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
+import { base44 } from "@/api/base44Client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+const STATUS_OPTIONS = [
+  { value: "not_started", label: "Not Started" },
+  { value: "in_progress", label: "In Progress" },
+  { value: "completed", label: "Completed" },
+  { value: "at_risk", label: "At Risk" },
+  { value: "blocked", label: "Blocked" },
+];
 
 function InitiativeRow({ initiative, showAlert }) {
+  const queryClient = useQueryClient();
+  const [editingProgress, setEditingProgress] = useState(false);
+  const [localProgress, setLocalProgress] = useState(initiative.progress || 0);
+
+  const updateMutation = useMutation({
+    mutationFn: (data) => base44.entities.Initiative.update(initiative.id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+      setEditingProgress(false);
+    },
+  });
+
+  const handleStatusChange = (e) => {
+    updateMutation.mutate({ status: e.target.value });
+  };
+
+  const handleProgressSave = () => {
+    const newStatus = localProgress === 100 ? "completed" : initiative.status === "completed" ? "in_progress" : initiative.status;
+    updateMutation.mutate({ progress: localProgress, status: newStatus });
+  };
+
   return (
     <tr className={`hover:bg-slate-50 transition-colors ${showAlert ? "bg-amber-50/60" : ""}`}>
       <td className="px-4 py-3">
@@ -27,20 +58,48 @@ function InitiativeRow({ initiative, showAlert }) {
       <td className="px-4 py-3 text-sm text-slate-600">{initiative.area || "—"}</td>
       <td className="px-4 py-3 text-sm text-slate-600">{initiative.country || "—"}</td>
       <td className="px-4 py-3 text-sm text-slate-600">{normalizeResponsible(initiative.responsible) || "—"}</td>
-      <td className="px-4 py-3"><StatusBadge status={initiative.status} /></td>
+      <td className="px-4 py-3">
+        <select
+          value={initiative.status || "not_started"}
+          onChange={handleStatusChange}
+          disabled={updateMutation.isPending}
+          className="text-xs border border-slate-200 rounded-md px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-indigo-400 cursor-pointer"
+        >
+          {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+        </select>
+      </td>
       <td className="px-4 py-3"><PriorityBadge priority={initiative.priority} /></td>
       <td className="px-4 py-3">
-        <div className="flex items-center gap-2">
-          <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[80px]">
-            <div
-              className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
-              style={{ width: `${initiative.progress || 0}%` }}
+        {editingProgress ? (
+          <div className="flex items-center gap-1.5">
+            <input
+              type="number"
+              min={0}
+              max={100}
+              value={localProgress}
+              onChange={(e) => setLocalProgress(Math.min(100, Math.max(0, Number(e.target.value))))}
+              className="w-14 text-xs border border-indigo-300 rounded px-1.5 py-0.5 focus:outline-none"
+              autoFocus
+              onKeyDown={(e) => { if (e.key === "Enter") handleProgressSave(); if (e.key === "Escape") setEditingProgress(false); }}
             />
+            <span className="text-xs text-slate-400">%</span>
+            <button onClick={handleProgressSave} className="text-emerald-600 hover:text-emerald-700">
+              <Check className="w-3.5 h-3.5" />
+            </button>
           </div>
-          <span className={`text-xs min-w-[32px] font-semibold ${showAlert ? "text-amber-600" : "text-slate-500"}`}>
-            {initiative.progress || 0}%
-          </span>
-        </div>
+        ) : (
+          <div className="flex items-center gap-2 cursor-pointer group" onClick={() => { setLocalProgress(initiative.progress || 0); setEditingProgress(true); }}>
+            <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden max-w-[80px]">
+              <div
+                className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full"
+                style={{ width: `${initiative.progress || 0}%` }}
+              />
+            </div>
+            <span className={`text-xs min-w-[32px] font-semibold group-hover:text-indigo-600 ${showAlert ? "text-amber-600" : "text-slate-500"}`}>
+              {initiative.progress || 0}%
+            </span>
+          </div>
+        )}
       </td>
       <td className="px-4 py-3 text-sm text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
     </tr>

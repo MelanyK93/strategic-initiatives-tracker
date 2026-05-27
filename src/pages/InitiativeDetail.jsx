@@ -158,11 +158,15 @@ export default function InitiativeDetail() {
   return (
     <div className="min-h-screen bg-slate-50/50">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        {/* Back */}
-        <Link to={createPageUrl("Dashboard")} className="inline-flex items-center text-sm text-slate-500 hover:text-indigo-600 transition-colors">
-          <ArrowLeft className="w-4 h-4 mr-1" />
-          Back to dashboard
-        </Link>
+        {/* Breadcrumbs */}
+        <nav className="flex items-center gap-1.5 text-sm text-slate-400">
+          <Link to={createPageUrl("Dashboard")} className="hover:text-indigo-600 transition-colors flex items-center gap-1">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Dashboard
+          </Link>
+          <span>/</span>
+          <span className="text-slate-600 font-medium truncate max-w-[200px] sm:max-w-xs">{initiative?.title || "Initiative"}</span>
+        </nav>
 
         {/* Title & Status */}
         <div className="space-y-3">

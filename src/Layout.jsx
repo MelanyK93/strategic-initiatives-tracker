@@ -1,14 +1,27 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen, ClipboardList } from "lucide-react";
+import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen, ClipboardList, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import ChatWidget from "@/components/ChatWidget";
+import GlobalSearch from "@/components/GlobalSearch";
 
 export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, []);
 
   const { data: user } = useQuery({
     queryKey: ["currentUser"],
@@ -65,9 +78,20 @@ export default function Layout({ children, currentPageName }) {
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
-            <span className="text-xs text-slate-400 hidden lg:block">LT Meeting Salvador 2026</span>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-400 hover:border-indigo-300 hover:text-indigo-500 transition-colors"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Search</span>
+                <kbd className="hidden sm:inline px-1 py-0.5 bg-slate-100 rounded text-[10px]">⌘K</kbd>
+              </button>
+              <span className="text-xs text-slate-400 hidden lg:block">LT Meeting Salvador 2026</span>
+            </div>
           </div>
         </div>
+        {searchOpen && <GlobalSearch onClose={() => setSearchOpen(false)} />}
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
