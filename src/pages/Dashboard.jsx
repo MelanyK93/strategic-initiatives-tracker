@@ -9,7 +9,6 @@ import StatCard from "@/components/dashboard/StatCard";
 import PerformanceCharts from "@/components/dashboard/PerformanceCharts";
 import MonthGroup from "@/components/dashboard/MonthGroup";
 import CreateInitiativeModal from "@/components/initiatives/CreateInitiativeModal";
-import AreaHealthCards from "@/components/dashboard/AreaHealthCards";
 import GlobalProgressBar from "@/components/dashboard/GlobalProgressBar";
 import { format } from "date-fns";
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
@@ -159,9 +158,6 @@ export default function Dashboard() {
           <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
           <StatCard label="At Risk" value={stats.atRisk} icon={AlertTriangle} color="bg-amber-500" />
         </div>
-
-        {/* Area Health */}
-        <AreaHealthCards initiatives={initiatives} />
 
         {/* Performance Charts */}
         <PerformanceCharts initiatives={initiatives} />
