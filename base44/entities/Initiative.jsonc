@@ -1,0 +1,87 @@
+{
+  "name": "Initiative",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Initiative title"
+    },
+    "area": {
+      "type": "string",
+      "description": "Business area (BD, Commercial, Operations, R&D, etc.)"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country or region"
+    },
+    "responsible": {
+      "type": "string",
+      "description": "Person(s) responsible"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "User email assigned to this initiative"
+    },
+    "action": {
+      "type": "string",
+      "description": "Detailed action description"
+    },
+    "timeline": {
+      "type": "string",
+      "description": "Target timeline (Q1, Q2, S1, etc.)"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "default": "medium",
+      "description": "Priority level"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed",
+        "at_risk",
+        "blocked"
+      ],
+      "default": "not_started",
+      "description": "Current status"
+    },
+    "progress": {
+      "type": "number",
+      "description": "Progress percentage 0-100",
+      "default": 0
+    },
+    "comments": {
+      "type": "string",
+      "description": "Additional comments or notes"
+    },
+    "updates": {
+      "type": "array",
+      "description": "Status updates log",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title",
+    "action"
+  ]
+}

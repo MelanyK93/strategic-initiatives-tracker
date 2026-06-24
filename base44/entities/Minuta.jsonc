@@ -1,0 +1,36 @@
+{
+  "name": "Minuta",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "Meeting date (YYYY-MM-DD)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Meeting title"
+    },
+    "decisions": {
+      "type": "array",
+      "description": "Key decisions made",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "description": "Open questions pending resolution",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agenda_notes": {
+      "type": "string",
+      "description": "Full agenda/meeting notes"
+    }
+  },
+  "required": [
+    "date",
+    "title"
+  ]
+}

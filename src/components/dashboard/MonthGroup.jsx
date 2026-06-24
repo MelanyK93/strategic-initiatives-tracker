@@ -30,7 +30,13 @@ function InitiativeRow({ initiative, showAlert }) {
   });
 
   const handleStatusChange = (e) => {
-    updateMutation.mutate({ status: e.target.value });
+    const newStatus = e.target.value;
+    if (newStatus === "completed") {
+      setLocalProgress(100);
+      updateMutation.mutate({ status: newStatus, progress: 100 });
+    } else {
+      updateMutation.mutate({ status: newStatus });
+    }
   };
 
   const handleProgressSave = () => {
