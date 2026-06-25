@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronDown, ChevronRight, LayoutDashboard, Calendar, BarChart3, Target, Plus, Filter, Download, Users, CheckCircle2, AlertTriangle, Clock, Edit, MessageSquare, TrendingUp } from "lucide-react";
+import { ChevronDown, ChevronRight, LayoutDashboard, Calendar, BarChart3, Target, Plus, Filter, Download, Users, CheckCircle2, AlertTriangle, Clock, Edit, MessageSquare, TrendingUp, Search, ClipboardList } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -16,10 +16,11 @@ const sections = [
         </p>
         <p>The app is organized into 4 main sections accessible from the top navigation bar:</p>
         <ul className="list-disc list-inside space-y-1 ml-2">
-          <li><strong>Dashboard</strong> – Overview of all initiatives with filters and exports</li>
+          <li><strong>Dashboard</strong> – Overview of all initiatives with filters, inline editing, and exports</li>
           <li><strong>Calendar</strong> – Initiatives grouped by execution period</li>
           <li><strong>Gantt</strong> – Visual timeline chart by period</li>
-          <li><strong>Admin</strong> – User and initiative management (admins only)</li>
+          <li><strong>Meeting Summary</strong> – Meeting minutes (Minutas) organized by date</li>
+          <li><strong>Guide</strong> – This in-app help section</li>
         </ul>
       </div>
     ),
@@ -63,6 +64,20 @@ const sections = [
         </div>
 
         <div>
+          <h4 className="font-semibold text-slate-700 mb-2 flex items-center gap-2"><TrendingUp className="w-4 h-4" /> Global Progress Bar</h4>
+          <p>Below the stat cards, a <strong>global progress bar</strong> shows the overall completion percentage across all visible initiatives, with a color-coded breakdown by status.</p>
+        </div>
+
+        <div>
+          <h4 className="font-semibold text-slate-700 mb-2">Inline Editing (Quick Updates)</h4>
+          <p>You can update an initiative directly from the table without opening its detail page:</p>
+          <ul className="list-disc list-inside ml-2 space-y-1 mt-1">
+            <li><strong>Status</strong> – Use the dropdown in the Status column to change it instantly. Marking as <em>Completed</em> automatically sets progress to 100%.</li>
+            <li><strong>Progress</strong> – Click the progress bar or percentage to type a new value (0–100%). Setting it to 100% also marks the initiative as Completed.</li>
+          </ul>
+        </div>
+
+        <div>
           <h4 className="font-semibold text-slate-700 mb-2">Opening an Initiative</h4>
           <p>Click on any initiative title in the table to open its detail view, where you can see all information and add updates.</p>
         </div>
@@ -76,7 +91,7 @@ const sections = [
     color: "bg-blue-100 text-blue-700",
     content: (
       <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
-        <p>Click any initiative title to open its full detail page. Here you can:</p>
+        <p>Click any initiative title to open its full detail page. A <strong>breadcrumb</strong> at the top lets you navigate back to the Dashboard at any time. Here you can:</p>
 
         <div>
           <h4 className="font-semibold text-slate-700 mb-2">View & Edit Fields</h4>
@@ -177,17 +192,46 @@ const sections = [
     color: "bg-slate-100 text-slate-700",
     content: (
       <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
-        <p>The <strong>Admin</strong> section (visible only to users with the Admin role) provides management tools.</p>
+        <p>Admin-level tools are available directly within the Dashboard for users with the Admin role.</p>
 
         <div>
           <h4 className="font-semibold text-slate-700 mb-2 flex items-center gap-2"><Plus className="w-4 h-4" /> Creating Initiatives</h4>
-          <p>Use the <strong>"New Initiative"</strong> button in the Admin panel to create a new strategic initiative. Fill in the title, action, area, country, responsible person, timeline, status, and priority.</p>
+          <p>Use the <strong>"New Initiative"</strong> button on the Dashboard to create a new strategic initiative. Fill in the title, action, area, country, responsible person, timeline, status, and priority.</p>
         </div>
 
         <div>
           <h4 className="font-semibold text-slate-700 mb-2 flex items-center gap-2"><Users className="w-4 h-4" /> Managing Users</h4>
           <p>The Admin panel also lets you invite new team members and assign them as regular Users or Admins. Only invited members can access the app.</p>
         </div>
+      </div>
+    ),
+  },
+  {
+    id: "global-search",
+    icon: Search,
+    title: "Global Search",
+    color: "bg-cyan-100 text-cyan-700",
+    content: (
+      <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
+        <p>Use the <strong>Search</strong> button in the top navigation bar, or press <strong>⌘K</strong> (Mac) / <strong>Ctrl+K</strong> (Windows), to open the global search.</p>
+        <p>It lets you instantly find any initiative by title, action, responsible person, area, or country — and jump straight to its detail page.</p>
+      </div>
+    ),
+  },
+  {
+    id: "meeting-summary",
+    icon: ClipboardList,
+    title: "Meeting Summary (Minutas)",
+    color: "bg-teal-100 text-teal-700",
+    content: (
+      <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
+        <p>The <strong>Meeting Summary</strong> section stores meeting minutes (Minutas) organized by date.</p>
+        <ul className="list-disc list-inside ml-2 space-y-1 mt-1">
+          <li>Select a date on the calendar to view that meeting's notes, decisions, and open questions.</li>
+          <li>Dates with saved minutes are marked with a dot indicator.</li>
+          <li>Download a meeting summary as a <strong>PDF</strong> using the download button.</li>
+          <li>Create new meeting notes by selecting a date and filling in the form.</li>
+        </ul>
       </div>
     ),
   },
