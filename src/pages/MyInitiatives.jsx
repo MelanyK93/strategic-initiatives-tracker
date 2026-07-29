@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { User, RefreshCw, Inbox, LogIn, Pencil, ArrowRight, ChevronDown, ChevronRight, CheckCircle2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import FilterBar from "@/components/initiatives/FilterBar";
 import QuickUpdateModal from "@/components/initiatives/QuickUpdateModal";
+import QuickDeleteButton from "@/components/initiatives/QuickDeleteButton";
 import { CreatedDate, VerMinutaButton } from "@/components/initiatives/InitiativeMeta";
 
 const NAME_STORAGE_KEY = "latam_my_initiatives_name";
@@ -33,7 +34,7 @@ function LastUpdateBadge({ initiative }) {
   );
 }
 
-function MyInitiativeCard({ initiative, onQuickUpdate, isCompleted = false }) {
+function MyInitiativeCard({ initiative, onQuickUpdate, onDelete, isCompleted = false }) {
   return (
     <Card className={`border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden ${isCompleted ? "opacity-60 hover:opacity-90" : ""}`}>
       <div className="p-5">
@@ -43,6 +44,7 @@ function MyInitiativeCard({ initiative, onQuickUpdate, isCompleted = false }) {
               {initiative.title}
             </h3>
           </Link>
+          <QuickDeleteButton onDelete={() => onDelete(initiative.id)} className="flex-shrink-0 -mt-1 -mr-1" />
         </div>
 
         <div className="mt-2 flex items-center gap-3 flex-wrap">
@@ -122,11 +124,20 @@ function NamePrompt({ initialName, onSubmit }) {
 }
 
 export default function MyInitiatives() {
+  const queryClient = useQueryClient();
   const [userName, setUserName] = useState(() => localStorage.getItem(NAME_STORAGE_KEY) || "");
   const [editingName, setEditingName] = useState(false);
   const [filters, setFilters] = useState({ search: "", status: [], priority: [], area: [], country: [], timeline: [] });
   const [quickUpdate, setQuickUpdate] = useState(null);
   const [showCompleted, setShowCompleted] = useState(false);
+
+  const deleteMutation = useMutation({
+    mutationFn: (id) => base44.entities.Initiative.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["myInitiatives"] });
+      queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+    },
+  });
 
   const handleSetName = (name) => {
     localStorage.setItem(NAME_STORAGE_KEY, name);
@@ -228,7 +239,7 @@ export default function MyInitiatives() {
               {active.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                   {active.map((initiative) => (
-                    <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} />
+                    <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} onDelete={(id) => deleteMutation.mutateAsync(id)} />
                   ))}
                 </div>
               )}
@@ -251,7 +262,7 @@ export default function MyInitiatives() {
                   {showCompleted && (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 bg-slate-50/50 rounded-xl p-3">
                       {completed.map((initiative) => (
-                        <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} isCompleted />
+                        <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} onDelete={(id) => deleteMutation.mutateAsync(id)} isCompleted />
                       ))}
                     </div>
                   )}

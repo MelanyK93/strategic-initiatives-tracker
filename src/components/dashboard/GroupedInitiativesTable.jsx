@@ -7,11 +7,14 @@ import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
 import { Button } from "@/components/ui/button";
 import QuickUpdateModal from "@/components/initiatives/QuickUpdateModal";
+import QuickDeleteButton from "@/components/initiatives/QuickDeleteButton";
 import { CreatedDate, VerMinutaButton } from "@/components/initiatives/InitiativeMeta";
+import { base44 } from "@/api/base44Client";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 const HEADERS = ["Title", "Area", "Responsible", "Status", "Priority", "Progress", "Timeline", ""];
 
-function Row({ initiative, onQuickUpdate }) {
+function Row({ initiative, onQuickUpdate, onDelete }) {
   return (
     <tr className="hover:bg-slate-50 transition-colors">
       <td className="px-4 py-3">
@@ -37,17 +40,29 @@ function Row({ initiative, onQuickUpdate }) {
       </td>
       <td className="px-4 py-3 text-xs text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
       <td className="px-4 py-3">
-        <Button size="sm" variant="outline" onClick={() => onQuickUpdate(initiative)} className="h-7 text-xs border-indigo-200 text-indigo-600 hover:bg-indigo-50">
-          <RefreshCw className="w-3 h-3 mr-1" /> Update
-        </Button>
+        <div className="flex items-center justify-end gap-1">
+          <Button size="sm" variant="outline" onClick={() => onQuickUpdate(initiative)} className="h-7 text-xs border-indigo-200 text-indigo-600 hover:bg-indigo-50">
+            <RefreshCw className="w-3 h-3 mr-1" /> Update
+          </Button>
+          <QuickDeleteButton onDelete={() => onDelete(initiative.id)} />
+        </div>
       </td>
     </tr>
   );
 }
 
 export default function GroupedInitiativesTable({ items, groupBy = "none" }) {
+  const queryClient = useQueryClient();
   const [openGroups, setOpenGroups] = useState({});
   const [quickUpdate, setQuickUpdate] = useState(null);
+
+  const deleteMutation = useMutation({
+    mutationFn: (id) => base44.entities.Initiative.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["initiatives"] });
+      queryClient.invalidateQueries({ queryKey: ["myInitiatives"] });
+    },
+  });
 
   const toggleGroup = (key) => setOpenGroups((s) => ({ ...s, [key]: !s[key] }));
 
@@ -81,7 +96,7 @@ export default function GroupedInitiativesTable({ items, groupBy = "none" }) {
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
-          {rows.map((i) => <Row key={i.id} initiative={i} onQuickUpdate={setQuickUpdate} />)}
+          {rows.map((i) => <Row key={i.id} initiative={i} onQuickUpdate={setQuickUpdate} onDelete={(id) => deleteMutation.mutateAsync(id)} />)}
         </tbody>
       </table>
     </div>
