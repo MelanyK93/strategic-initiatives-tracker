@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { User, RefreshCw, Inbox, LogIn, Pencil, ArrowRight } from "lucide-react";
+import { User, RefreshCw, Inbox, LogIn, Pencil, ArrowRight, ChevronDown, ChevronRight, CheckCircle2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -15,9 +15,26 @@ import QuickUpdateModal from "@/components/initiatives/QuickUpdateModal";
 
 const NAME_STORAGE_KEY = "latam_my_initiatives_name";
 
-function MyInitiativeCard({ initiative, onQuickUpdate }) {
+function daysSince(dateStr) {
+  if (!dateStr) return null;
+  const diff = Date.now() - new Date(dateStr).getTime();
+  return Math.max(0, Math.floor(diff / 86400000));
+}
+
+function LastUpdateBadge({ initiative }) {
+  const days = daysSince(initiative.updated_date);
+  if (days === null) return null;
+  const overdue = days > 7;
   return (
-    <Card className="border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
+    <span className={`inline-flex items-center text-[11px] px-2 py-0.5 rounded-md ${overdue ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-500"}`}>
+      Última actualización: hace {days} {days === 1 ? "día" : "días"}
+    </span>
+  );
+}
+
+function MyInitiativeCard({ initiative, onQuickUpdate, isCompleted = false }) {
+  return (
+    <Card className={`border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden ${isCompleted ? "opacity-60 hover:opacity-90" : ""}`}>
       <div className="p-5">
         <div className="flex items-start justify-between gap-2">
           <Link to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id} className="flex-1 min-w-0">
@@ -46,6 +63,12 @@ function MyInitiativeCard({ initiative, onQuickUpdate }) {
             <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-500" style={{ width: `${initiative.progress || 0}%` }} />
           </div>
         </div>
+
+        {!isCompleted && (
+          <div className="mt-2">
+            <LastUpdateBadge initiative={initiative} />
+          </div>
+        )}
 
         <Button
           onClick={() => onQuickUpdate(initiative)}
@@ -97,6 +120,7 @@ export default function MyInitiatives() {
   const [editingName, setEditingName] = useState(false);
   const [filters, setFilters] = useState({ search: "", status: [], priority: [], area: [], country: [], timeline: [] });
   const [quickUpdate, setQuickUpdate] = useState(null);
+  const [showCompleted, setShowCompleted] = useState(false);
 
   const handleSetName = (name) => {
     localStorage.setItem(NAME_STORAGE_KEY, name);
@@ -126,8 +150,8 @@ export default function MyInitiatives() {
   const countries = useMemo(() => [...new Set(initiatives.map((i) => i.country).filter(Boolean))].sort(), [initiatives]);
   const timelines = useMemo(() => [...new Set(initiatives.map((i) => i.timeline).filter(Boolean))].sort(), [initiatives]);
 
-  const filtered = useMemo(() => {
-    return initiatives.filter((i) => {
+  const { active, completed } = useMemo(() => {
+    const matchesFilters = (i) => {
       const search = filters.search.toLowerCase();
       const matchSearch = !search || i.title?.toLowerCase().includes(search) || i.action?.toLowerCase().includes(search) || i.responsible?.toLowerCase().includes(search);
       const matchStatus = !filters.status?.length || filters.status.includes(i.status);
@@ -136,7 +160,12 @@ export default function MyInitiatives() {
       const matchCountry = !filters.country?.length || filters.country.includes(i.country);
       const matchTimeline = !filters.timeline?.length || filters.timeline.includes(i.timeline);
       return matchSearch && matchStatus && matchPriority && matchArea && matchCountry && matchTimeline;
-    });
+    };
+    const filtered = initiatives.filter(matchesFilters);
+    const sortByUpdatedAsc = (a, b) => new Date(a.updated_date || 0).getTime() - new Date(b.updated_date || 0).getTime();
+    const active = filtered.filter((i) => i.status !== "completed").sort(sortByUpdatedAsc);
+    const completed = filtered.filter((i) => i.status === "completed").sort(sortByUpdatedAsc);
+    return { active, completed };
   }, [initiatives, filters]);
 
   // Show prompt when no name set or user is editing
@@ -147,6 +176,8 @@ export default function MyInitiatives() {
       </div>
     );
   }
+
+  const noResults = active.length === 0 && completed.length === 0;
 
   return (
     <div className="min-h-screen bg-slate-50/50">
@@ -168,7 +199,7 @@ export default function MyInitiatives() {
 
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-800">Mis acciones ({filtered.length})</h2>
+            <h2 className="text-lg font-semibold text-slate-800">Mis acciones ({active.length + completed.length})</h2>
           </div>
 
           <FilterBar filters={filters} setFilters={setFilters} areas={areas} countries={countries} timelines={timelines} />
@@ -177,7 +208,7 @@ export default function MyInitiatives() {
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {[...Array(6)].map((_, i) => <Skeleton key={i} className="h-48 rounded-xl" />)}
             </div>
-          ) : filtered.length === 0 ? (
+          ) : noResults ? (
             <div className="text-center py-16 bg-white rounded-xl border border-slate-100">
               <Inbox className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <p className="text-slate-500 text-sm">
@@ -187,11 +218,40 @@ export default function MyInitiatives() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {filtered.map((initiative) => (
-                <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} />
-              ))}
-            </div>
+            <>
+              {active.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {active.map((initiative) => (
+                    <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} />
+                  ))}
+                </div>
+              )}
+
+              {completed.length > 0 && (
+                <>
+                  <div className="flex items-center gap-3 pt-4">
+                    <div className="flex-1 h-px bg-slate-200" />
+                    <button
+                      onClick={() => setShowCompleted((s) => !s)}
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors text-slate-500"
+                    >
+                      {showCompleted ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                      <span className="text-sm font-medium">Completadas ({completed.length})</span>
+                    </button>
+                    <div className="flex-1 h-px bg-slate-200" />
+                  </div>
+
+                  {showCompleted && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 bg-slate-50/50 rounded-xl p-3">
+                      {completed.map((initiative) => (
+                        <MyInitiativeCard key={initiative.id} initiative={initiative} onQuickUpdate={setQuickUpdate} isCompleted />
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </>
           )}
         </div>
       </div>
