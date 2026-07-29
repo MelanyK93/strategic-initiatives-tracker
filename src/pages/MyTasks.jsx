@@ -10,11 +10,11 @@ import InitiativeCard from "@/components/initiatives/InitiativeCard";
 export default function MyTasks() {
   const [filters, setFilters] = useState({
     search: "",
-    status: "all",
-    priority: "all",
-    area: "all",
-    country: "all",
-    timeline: "all",
+    status: [],
+    priority: [],
+    area: [],
+    country: [],
+    timeline: [],
   });
 
   const { data: user } = useQuery({
@@ -44,11 +44,11 @@ export default function MyTasks() {
         i.responsible?.toLowerCase().includes(search) ||
         i.area?.toLowerCase().includes(search) ||
         i.country?.toLowerCase().includes(search);
-      const matchStatus = filters.status === "all" || i.status === filters.status;
-      const matchPriority = filters.priority === "all" || i.priority === filters.priority;
-      const matchArea = filters.area === "all" || i.area === filters.area;
-      const matchCountry = filters.country === "all" || i.country === filters.country;
-      const matchTimeline = filters.timeline === "all" || i.timeline === filters.timeline;
+      const matchStatus = !filters.status?.length || filters.status.includes(i.status);
+      const matchPriority = !filters.priority?.length || filters.priority.includes(i.priority);
+      const matchArea = !filters.area?.length || filters.area.includes(i.area);
+      const matchCountry = !filters.country?.length || filters.country.includes(i.country);
+      const matchTimeline = !filters.timeline?.length || filters.timeline.includes(i.timeline);
       return matchSearch && matchStatus && matchPriority && matchArea && matchCountry && matchTimeline;
     });
   }, [initiatives, filters]);

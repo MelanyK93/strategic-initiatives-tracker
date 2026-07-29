@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Target, LayoutDashboard, Calendar, BarChart3, Users, Menu, X, BookOpen, ClipboardList, Search } from "lucide-react";
+import { Target, LayoutDashboard, Calendar, BarChart3, Users, User, Menu, X, BookOpen, ClipboardList, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
@@ -29,6 +29,7 @@ export default function Layout({ children, currentPageName }) {
   });
 
   const navItems = [
+    { name: "MyInitiatives", icon: User, label: "Mis Iniciativas", roles: ["admin", "user"] },
     { name: "Dashboard", icon: LayoutDashboard, label: "Dashboard", roles: ["admin", "user"] },
     { name: "Calendar", icon: Calendar, label: "Calendar", roles: ["admin", "user"] },
     { name: "Gantt", icon: BarChart3, label: "Gantt", roles: ["admin", "user"] },
