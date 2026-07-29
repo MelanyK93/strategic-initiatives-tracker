@@ -16,7 +16,7 @@ export default function AlertSection({ initiatives }) {
     <div className="bg-red-50 border border-red-200 rounded-xl p-5">
       <div className="flex items-center gap-2 mb-3">
         <ShieldAlert className="w-5 h-5 text-red-600" />
-        <h3 className="text-sm font-bold text-red-700">Iniciativas en Riesgo o Bloqueadas ({alerts.length})</h3>
+        <h3 className="text-sm font-bold text-red-700">Initiatives At Risk or Blocked ({alerts.length})</h3>
       </div>
       <div className="space-y-2">
         {alerts.map((i) => (

@@ -36,7 +36,7 @@ export default function ChatWidget() {
     try {
       const conv = await base44.agents.createConversation({
         agent_name: "assistant",
-        metadata: { name: "Asistente LATAM" },
+        metadata: { name: "LATAM Assistant" },
       });
       setConversation(conv);
       setMessages(conv.messages || []);
@@ -76,7 +76,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen(!open)}
         className="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center justify-center transition-all"
-        aria-label="Abrir asistente"
+        aria-label="Open assistant"
       >
         {open ? <X className="w-5 h-5" /> : <MessageSquare className="w-5 h-5" />}
       </button>
@@ -90,8 +90,8 @@ export default function ChatWidget() {
               <Bot className="w-4 h-4 text-white" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-white">Asistente LATAM</p>
-              <p className="text-[10px] text-indigo-200">Siempre disponible para ayudarte</p>
+              <p className="text-sm font-semibold text-white">LATAM Assistant</p>
+              <p className="text-[10px] text-indigo-200">Always available to help</p>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export default function ChatWidget() {
             {!loading && visibleMessages.length === 0 && (
               <div className="text-center py-6 space-y-2">
                 <Bot className="w-10 h-10 text-indigo-300 mx-auto" />
-                <p className="text-xs text-slate-500">¡Hola! Soy tu asistente virtual.<br />¿En qué puedo ayudarte hoy?</p>
+                <p className="text-xs text-slate-500">Hi! I'm your virtual assistant.<br />How can I help you today?</p>
               </div>
             )}
 
@@ -147,7 +147,7 @@ export default function ChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKey}
-              placeholder="Escribe tu pregunta..."
+              placeholder="Type your question..."
               rows={1}
               className="flex-1 resize-none rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             />

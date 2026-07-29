@@ -20,7 +20,7 @@ export default function MinutaDetail() {
   if (!id) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center text-slate-500 text-sm">
-        No se especificó una minuta.
+        No meeting summary specified.
       </div>
     );
   }
@@ -37,7 +37,7 @@ export default function MinutaDetail() {
   if (!minuta) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center text-slate-500 text-sm">
-        Minuta no encontrada.
+        Meeting summary not found.
       </div>
     );
   }
@@ -46,7 +46,7 @@ export default function MinutaDetail() {
     <div className="min-h-screen bg-slate-50/50">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 space-y-4">
         <Link to="/Minutas" className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-indigo-600">
-          <ArrowLeft className="w-3.5 h-3.5" /> Volver a Meeting Summary
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Meeting Summary
         </Link>
 
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">

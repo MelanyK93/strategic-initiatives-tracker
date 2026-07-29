@@ -16,11 +16,11 @@ import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
 
 const GROUP_OPTIONS = [
-  { value: "none", label: "Sin agrupar" },
-  { value: "area", label: "Por Área" },
-  { value: "responsible", label: "Por Responsable" },
-  { value: "status", label: "Por Estado" },
-  { value: "timeline", label: "Por Timeline" },
+  { value: "none", label: "No grouping" },
+  { value: "area", label: "By Area" },
+  { value: "responsible", label: "By Responsible" },
+  { value: "status", label: "By Status" },
+  { value: "timeline", label: "By Timeline" },
 ];
 
 export default function Dashboard() {
@@ -107,10 +107,10 @@ export default function Dashboard() {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h1 className="text-2xl font-bold text-slate-800">LATAM Action Plan 2026</h1>
-            <p className="text-sm text-slate-500 mt-1">Dashboard de Seguimiento Estratégico</p>
+            <p className="text-sm text-slate-500 mt-1">Strategic Tracking Dashboard</p>
           </div>
           <div className="flex gap-2">
-            <Button onClick={() => setShowCreate(true)} size="sm" className="bg-indigo-600 hover:bg-indigo-700">+ Nueva Acción</Button>
+            <Button onClick={() => setShowCreate(true)} size="sm" className="bg-indigo-600 hover:bg-indigo-700">+ New Action</Button>
             <Button onClick={handleExportExcel} disabled={filtered.length === 0} size="sm" variant="outline" className="border-emerald-600 text-emerald-700 hover:bg-emerald-50">
               <Download className="w-4 h-4 mr-2" /> Excel
             </Button>
@@ -122,9 +122,9 @@ export default function Dashboard() {
           <ProgressGauge initiatives={initiatives} />
           <div className="lg:col-span-2 grid grid-cols-2 sm:grid-cols-4 gap-4">
             <StatCard label="Total" value={stats.total} icon={Target} color="bg-indigo-500" />
-            <StatCard label="En Progreso" value={stats.inProgress} icon={Clock} color="bg-blue-500" />
-            <StatCard label="No Iniciadas" value={stats.notStarted} icon={AlertTriangle} color="bg-slate-400" />
-            <StatCard label="Completadas" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
+            <StatCard label="In Progress" value={stats.inProgress} icon={Clock} color="bg-blue-500" />
+            <StatCard label="Not Started" value={stats.notStarted} icon={AlertTriangle} color="bg-slate-400" />
+            <StatCard label="Completed" value={stats.completed} icon={CheckCircle2} color="bg-emerald-500" />
           </div>
         </div>
 
@@ -133,10 +133,10 @@ export default function Dashboard() {
         {/* Table section with group-by + multi-select filters */}
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <h2 className="text-lg font-semibold text-slate-800">Iniciativas ({filtered.length})</h2>
+            <h2 className="text-lg font-semibold text-slate-800">Initiatives ({filtered.length})</h2>
             <div className="flex items-center gap-2 flex-wrap">
               <Layers className="w-4 h-4 text-slate-400" />
-              <span className="text-xs text-slate-500">Agrupar:</span>
+              <span className="text-xs text-slate-500">Group by:</span>
               <div className="flex gap-1 flex-wrap">
                 {GROUP_OPTIONS.map((o) => (
                   <button

@@ -34,7 +34,7 @@ export default function MultiSelectFilter({ label, options, selected, onChange }
       <PopoverContent className="w-52 p-1" align="start">
         <div className="max-h-60 overflow-y-auto py-1">
           {options.length === 0 && (
-            <p className="text-xs text-slate-400 px-3 py-2">Sin opciones</p>
+            <p className="text-xs text-slate-400 px-3 py-2">No options</p>
           )}
           {options.map((opt) => {
             const value = typeof opt === "string" ? opt : opt.value;
@@ -58,7 +58,7 @@ export default function MultiSelectFilter({ label, options, selected, onChange }
               onClick={() => onChange([])}
               className="text-xs text-slate-500 hover:text-indigo-600"
             >
-              Limpiar
+              Clear
             </button>
           </div>
         )}

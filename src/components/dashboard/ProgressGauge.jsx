@@ -12,7 +12,7 @@ export default function ProgressGauge({ initiatives }) {
 
   return (
     <div className="bg-white border border-slate-100 rounded-xl p-6 shadow-sm flex flex-col items-center justify-center">
-      <h3 className="text-sm font-semibold text-slate-700 mb-4">Avance General del Plan</h3>
+      <h3 className="text-sm font-semibold text-slate-700 mb-4">Overall Plan Progress</h3>
       <div className="relative w-44 h-44">
         <svg className="w-full h-full -rotate-90" viewBox="0 0 160 160">
           <circle cx="80" cy="80" r={radius} fill="none" stroke="#e2e8f0" strokeWidth="12" />
@@ -31,7 +31,7 @@ export default function ProgressGauge({ initiatives }) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-4xl font-bold text-slate-800">{pct}%</span>
-          <span className="text-xs text-slate-400 mt-1">{initiatives.length} iniciativas</span>
+          <span className="text-xs text-slate-400 mt-1">{initiatives.length} initiatives</span>
         </div>
       </div>
     </div>

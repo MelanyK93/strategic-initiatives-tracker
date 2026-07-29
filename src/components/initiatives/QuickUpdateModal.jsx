@@ -51,19 +51,19 @@ export default function QuickUpdateModal({ initiative, open, onClose }) {
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-base text-slate-800">Actualizar iniciativa</DialogTitle>
+          <DialogTitle className="text-base text-slate-800">Update initiative</DialogTitle>
           <p className="text-xs text-slate-500 line-clamp-2">{initiative.title}</p>
         </DialogHeader>
         <div className="space-y-5 py-2">
           <div className="space-y-2">
             <div className="flex justify-between items-center">
-              <Label className="text-xs text-slate-600">Progreso</Label>
+              <Label className="text-xs text-slate-600">Progress</Label>
               <span className="text-sm font-bold text-indigo-600">{progress}%</span>
             </div>
             <Slider value={[progress]} onValueChange={(v) => setProgress(v[0])} max={100} step={5} />
           </div>
           <div className="space-y-2">
-            <Label className="text-xs text-slate-600">Estado</Label>
+            <Label className="text-xs text-slate-600">Status</Label>
             <Select value={status} onValueChange={setStatus}>
               <SelectTrigger className="w-full bg-white">
                 <SelectValue />
@@ -76,21 +76,21 @@ export default function QuickUpdateModal({ initiative, open, onClose }) {
             </Select>
           </div>
           <div className="space-y-2">
-            <Label className="text-xs text-slate-600">Comentarios</Label>
+            <Label className="text-xs text-slate-600">Comments</Label>
             <Textarea
               value={comments}
               onChange={(e) => setComments(e.target.value)}
-              placeholder="Notas o comentarios..."
+              placeholder="Notes or comments..."
               className="bg-white text-sm resize-none"
               rows={3}
             />
           </div>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={onClose} size="sm">Cancelar</Button>
+          <Button variant="outline" onClick={onClose} size="sm">Cancel</Button>
           <Button onClick={handleSave} disabled={updateMutation.isPending} size="sm" className="bg-indigo-600 hover:bg-indigo-700">
             <Check className="w-4 h-4 mr-1" />
-            {updateMutation.isPending ? "Guardando..." : "Guardar"}
+            {updateMutation.isPending ? "Saving..." : "Save"}
           </Button>
         </DialogFooter>
       </DialogContent>

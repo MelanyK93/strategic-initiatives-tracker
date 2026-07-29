@@ -20,27 +20,27 @@ const COLORS = ["#818cf8", "#6366f1", "#4f46e5", "#4338ca", "#3730a3"];
 export default function TimelineChart({ initiatives }) {
   const grouped = {};
   initiatives.forEach((i) => {
-    const label = TIMELINE_LABELS[i.timeline] || i.timeline || "Sin definir";
+    const label = TIMELINE_LABELS[i.timeline] || i.timeline || "Undefined";
     grouped[label] = (grouped[label] || 0) + 1;
   });
 
   const data = Object.entries(grouped)
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => {
-      const order = ["Feb", "Feb 28", "Q1", "Q2", "S1", "S2", "Sin definir"];
+      const order = ["Feb", "Feb 28", "Q1", "Q2", "S1", "S2", "Undefined"];
       return order.indexOf(a.name) - order.indexOf(b.name);
     });
 
   return (
     <Card className="border-0 shadow-sm p-5">
-      <h3 className="text-sm font-semibold text-slate-700 mb-4">Iniciativas por período</h3>
+      <h3 className="text-sm font-semibold text-slate-700 mb-4">Initiatives by Period</h3>
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} barSize={32}>
           <XAxis dataKey="name" tick={{ fontSize: 11, fill: "#64748b" }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fontSize: 11, fill: "#64748b" }} axisLine={false} tickLine={false} allowDecimals={false} />
           <Tooltip
             contentStyle={{ borderRadius: "12px", border: "none", boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}
-            formatter={(value) => [`${value} iniciativas`]}
+            formatter={(value) => [`${value} initiatives`]}
           />
           <Bar dataKey="count" radius={[6, 6, 0, 0]}>
             {data.map((_, index) => (

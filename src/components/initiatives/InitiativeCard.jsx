@@ -55,7 +55,7 @@ export default function InitiativeCard({ initiative }) {
           {/* Progress bar */}
           <div className="mt-4">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-[10px] text-slate-400 uppercase tracking-wide">Progreso</span>
+              <span className="text-[10px] text-slate-400 uppercase tracking-wide">Progress</span>
               <span className="text-xs font-semibold text-slate-600">{initiative.progress || 0}%</span>
             </div>
             <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">

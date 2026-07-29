@@ -29,7 +29,7 @@ export default function Layout({ children, currentPageName }) {
   });
 
   const navItems = [
-    { name: "MyInitiatives", icon: User, label: "Mis Iniciativas", roles: ["admin", "user"] },
+    { name: "MyInitiatives", icon: User, label: "My Initiatives", roles: ["admin", "user"] },
     { name: "Dashboard", icon: LayoutDashboard, label: "Dashboard", roles: ["admin", "user"] },
     { name: "Calendar", icon: Calendar, label: "Calendar", roles: ["admin", "user"] },
     { name: "Gantt", icon: BarChart3, label: "Gantt", roles: ["admin", "user"] },

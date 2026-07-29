@@ -3,11 +3,11 @@ import { Card } from "@/components/ui/card";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from "recharts";
 
 const STATUS_CONFIG = {
-  not_started: { label: "Sin iniciar", color: "#94a3b8" },
-  in_progress: { label: "En progreso", color: "#6366f1" },
-  completed: { label: "Completado", color: "#22c55e" },
-  at_risk: { label: "En riesgo", color: "#f59e0b" },
-  blocked: { label: "Bloqueado", color: "#ef4444" },
+  not_started: { label: "Not Started", color: "#94a3b8" },
+  in_progress: { label: "In Progress", color: "#6366f1" },
+  completed: { label: "Completed", color: "#22c55e" },
+  at_risk: { label: "At Risk", color: "#f59e0b" },
+  blocked: { label: "Blocked", color: "#ef4444" },
 };
 
 export default function StatusChart({ initiatives }) {
@@ -21,7 +21,7 @@ export default function StatusChart({ initiatives }) {
 
   return (
     <Card className="border-0 shadow-sm p-5">
-      <h3 className="text-sm font-semibold text-slate-700 mb-4">Estado general</h3>
+      <h3 className="text-sm font-semibold text-slate-700 mb-4">Overall Status</h3>
       <ResponsiveContainer width="100%" height={220}>
         <PieChart>
           <Pie
@@ -40,7 +40,7 @@ export default function StatusChart({ initiatives }) {
           </Pie>
           <Tooltip
             contentStyle={{ borderRadius: "12px", border: "none", boxShadow: "0 4px 20px rgba(0,0,0,0.08)" }}
-            formatter={(value, name) => [`${value} iniciativas`, name]}
+            formatter={(value, name) => [`${value} initiatives`, name]}
           />
           <Legend
             iconType="circle"

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import QuickUpdateModal from "@/components/initiatives/QuickUpdateModal";
 import { CreatedDate, VerMinutaButton } from "@/components/initiatives/InitiativeMeta";
 
-const HEADERS = ["Título", "Área", "Responsable", "Estado", "Prioridad", "Progreso", "Timeline", ""];
+const HEADERS = ["Title", "Area", "Responsible", "Status", "Priority", "Progress", "Timeline", ""];
 
 function Row({ initiative, onQuickUpdate }) {
   return (
@@ -38,7 +38,7 @@ function Row({ initiative, onQuickUpdate }) {
       <td className="px-4 py-3 text-xs text-slate-600">{normalizeTimeline(initiative.timeline) || "—"}</td>
       <td className="px-4 py-3">
         <Button size="sm" variant="outline" onClick={() => onQuickUpdate(initiative)} className="h-7 text-xs border-indigo-200 text-indigo-600 hover:bg-indigo-50">
-          <RefreshCw className="w-3 h-3 mr-1" /> Actualizar
+          <RefreshCw className="w-3 h-3 mr-1" /> Update
         </Button>
       </td>
     </tr>
@@ -55,10 +55,10 @@ export default function GroupedInitiativesTable({ items, groupBy = "none" }) {
     const map = {};
     const getKey = (i) => {
       switch (groupBy) {
-        case "area": return i.area || "Sin área";
-        case "responsible": return normalizeResponsible(i.responsible) || "Sin responsable";
+        case "area": return i.area || "No area";
+        case "responsible": return normalizeResponsible(i.responsible) || "No responsible";
         case "status": return i.status || "not_started";
-        case "timeline": return normalizeTimeline(i.timeline) || "Sin timeline";
+        case "timeline": return normalizeTimeline(i.timeline) || "No timeline";
         default: return "all";
       }
     };
@@ -88,7 +88,7 @@ export default function GroupedInitiativesTable({ items, groupBy = "none" }) {
   );
 
   if (items.length === 0) {
-    return <p className="text-sm text-slate-400 text-center py-12">No hay iniciativas con los filtros seleccionados</p>;
+    return <p className="text-sm text-slate-400 text-center py-12">No initiatives found with the selected filters</p>;
   }
 
   return (

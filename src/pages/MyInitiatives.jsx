@@ -28,7 +28,7 @@ function LastUpdateBadge({ initiative }) {
   const overdue = days > 7;
   return (
     <span className={`inline-flex items-center text-[11px] px-2 py-0.5 rounded-md ${overdue ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-500"}`}>
-      Última actualización: hace {days} {days === 1 ? "día" : "días"}
+      Last updated: {days} {days === 1 ? "day" : "days"} ago
     </span>
   );
 }
@@ -62,7 +62,7 @@ function MyInitiativeCard({ initiative, onQuickUpdate, isCompleted = false }) {
 
         <div className="mt-4">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-[10px] text-slate-400 uppercase tracking-wide">Progreso</span>
+            <span className="text-[10px] text-slate-400 uppercase tracking-wide">Progress</span>
             <span className="text-xs font-semibold text-slate-600">{initiative.progress || 0}%</span>
           </div>
           <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -81,7 +81,7 @@ function MyInitiativeCard({ initiative, onQuickUpdate, isCompleted = false }) {
           size="sm"
           className="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 h-8 text-xs"
         >
-          <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Actualizar
+          <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Update
         </Button>
       </div>
     </Card>
@@ -101,19 +101,19 @@ function NamePrompt({ initialName, onSubmit }) {
         <div className="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center mx-auto mb-5">
           <LogIn className="w-7 h-7 text-indigo-600" />
         </div>
-        <h2 className="text-xl font-bold text-slate-800 mb-2">Tus iniciativas</h2>
-        <p className="text-sm text-slate-500 mb-6">Escribe tu nombre para ver tus iniciativas asignadas</p>
+        <h2 className="text-xl font-bold text-slate-800 mb-2">Your initiatives</h2>
+        <p className="text-sm text-slate-500 mb-6">Enter your name to view your assigned initiatives</p>
         <div className="space-y-3">
           <Input
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submit()}
-            placeholder="Ej. Melany Enriquez"
+            placeholder="e.g. Melany Enriquez"
             className="bg-white text-center"
           />
           <Button onClick={submit} disabled={!name.trim()} className="w-full bg-indigo-600 hover:bg-indigo-700">
-            Ver mis iniciativas <ArrowRight className="w-4 h-4 ml-2" />
+            View my initiatives <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </div>
       </Card>
@@ -194,18 +194,18 @@ export default function MyInitiatives() {
               <User className="w-5 h-5 text-indigo-600" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-slate-800">Mis Iniciativas</h1>
-              <p className="text-sm text-slate-500">Iniciativas asignadas a {userName}</p>
+              <h1 className="text-2xl font-bold text-slate-800">My Initiatives</h1>
+              <p className="text-sm text-slate-500">Initiatives assigned to {userName}</p>
             </div>
           </div>
           <Button variant="outline" size="sm" onClick={handleChangeName} className="text-xs border-slate-200 text-slate-600 hover:bg-slate-50">
-            <Pencil className="w-3.5 h-3.5 mr-1.5" /> Cambiar nombre
+            <Pencil className="w-3.5 h-3.5 mr-1.5" /> Change name
           </Button>
         </div>
 
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-slate-800">Mis acciones ({active.length + completed.length})</h2>
+            <h2 className="text-lg font-semibold text-slate-800">My actions ({active.length + completed.length})</h2>
           </div>
 
           <FilterBar filters={filters} setFilters={setFilters} areas={areas} countries={countries} timelines={timelines} />
@@ -219,8 +219,8 @@ export default function MyInitiatives() {
               <Inbox className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <p className="text-slate-500 text-sm">
                 {initiatives.length === 0
-                  ? "No tienes iniciativas asignadas con ese nombre"
-                  : "No se encontraron iniciativas con los filtros seleccionados"}
+                  ? "You have no initiatives assigned with that name"
+                  : "No initiatives found with the selected filters"}
               </p>
             </div>
           ) : (
@@ -243,7 +243,7 @@ export default function MyInitiatives() {
                     >
                       {showCompleted ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                       <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                      <span className="text-sm font-medium">Completadas ({completed.length})</span>
+                      <span className="text-sm font-medium">Completed ({completed.length})</span>
                     </button>
                     <div className="flex-1 h-px bg-slate-200" />
                   </div>

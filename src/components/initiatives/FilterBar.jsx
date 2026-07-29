@@ -36,21 +36,21 @@ export default function FilterBar({ filters, setFilters, areas = [], countries =
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
         <Input
-          placeholder="Buscar iniciativa, responsable, acción..."
+          placeholder="Search initiative, responsible, action..."
           value={filters.search}
           onChange={(e) => setFilters({ ...filters, search: e.target.value })}
           className="pl-10 bg-white border-slate-200 h-9 text-sm"
         />
       </div>
       <div className="flex flex-wrap gap-2 items-center">
-        <MultiSelectFilter label="Estado" options={STATUS_OPTIONS} selected={filters.status || []} onChange={(v) => setFilters({ ...filters, status: v })} />
-        <MultiSelectFilter label="Prioridad" options={PRIORITY_OPTIONS} selected={filters.priority || []} onChange={(v) => setFilters({ ...filters, priority: v })} />
-        <MultiSelectFilter label="Área" options={areas} selected={filters.area || []} onChange={(v) => setFilters({ ...filters, area: v })} />
-        <MultiSelectFilter label="País" options={countries} selected={filters.country || []} onChange={(v) => setFilters({ ...filters, country: v })} />
+        <MultiSelectFilter label="Status" options={STATUS_OPTIONS} selected={filters.status || []} onChange={(v) => setFilters({ ...filters, status: v })} />
+        <MultiSelectFilter label="Priority" options={PRIORITY_OPTIONS} selected={filters.priority || []} onChange={(v) => setFilters({ ...filters, priority: v })} />
+        <MultiSelectFilter label="Area" options={areas} selected={filters.area || []} onChange={(v) => setFilters({ ...filters, area: v })} />
+        <MultiSelectFilter label="Country" options={countries} selected={filters.country || []} onChange={(v) => setFilters({ ...filters, country: v })} />
         <MultiSelectFilter label="Timeline" options={timelineOpts} selected={filters.timeline || []} onChange={(v) => setFilters({ ...filters, timeline: v })} />
         {hasFilters && (
           <Button variant="ghost" size="sm" onClick={resetFilters} className="text-xs text-slate-500 h-9">
-            <X className="w-3 h-3 mr-1" /> Limpiar
+            <X className="w-3 h-3 mr-1" /> Clear
           </Button>
         )}
       </div>
