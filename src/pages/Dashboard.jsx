@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 import StatCard from "@/components/dashboard/StatCard";
 import ProgressGauge from "@/components/dashboard/ProgressGauge";
-import AreaProgressChart from "@/components/dashboard/AreaProgressChart";
 import AlertSection from "@/components/dashboard/AlertSection";
 import GroupedInitiativesTable from "@/components/dashboard/GroupedInitiativesTable";
 import FilterBar from "@/components/initiatives/FilterBar";
@@ -129,7 +128,6 @@ export default function Dashboard() {
           </div>
         </div>
 
-        <AreaProgressChart initiatives={initiatives} />
         <AlertSection initiatives={initiatives} />
 
         {/* Table section with group-by + multi-select filters */}
