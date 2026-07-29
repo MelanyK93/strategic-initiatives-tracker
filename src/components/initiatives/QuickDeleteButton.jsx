@@ -26,7 +26,7 @@ export default function QuickDeleteButton({ onDelete, className }) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
+          onClick={(e) => { e.stopPropagation(); }}
           className={`inline-flex items-center justify-center text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-md p-1.5 transition-colors ${className || ""}`}
           aria-label="Delete initiative"
         >
