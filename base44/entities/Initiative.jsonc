@@ -61,6 +61,10 @@
       "type": "string",
       "description": "Additional comments or notes"
     },
+    "source_meeting": {
+      "type": "string",
+      "description": "ID of the Minuta record this initiative originated from (reference to Minuta)"
+    },
     "updates": {
       "type": "array",
       "description": "Status updates log",

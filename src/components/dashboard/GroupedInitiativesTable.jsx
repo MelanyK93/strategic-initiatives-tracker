@@ -7,6 +7,7 @@ import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import { normalizeTimeline } from "@/components/gantt/GanttChart";
 import { Button } from "@/components/ui/button";
 import QuickUpdateModal from "@/components/initiatives/QuickUpdateModal";
+import { CreatedDate, VerMinutaButton } from "@/components/initiatives/InitiativeMeta";
 
 const HEADERS = ["Título", "Área", "Responsable", "Estado", "Prioridad", "Progreso", "Timeline", ""];
 
@@ -17,6 +18,10 @@ function Row({ initiative, onQuickUpdate }) {
         <Link to={createPageUrl("InitiativeDetail") + "?id=" + initiative.id} className="text-sm font-medium text-indigo-600 hover:underline">
           {initiative.title}
         </Link>
+        <div className="mt-1 flex items-center gap-3 flex-wrap">
+          <CreatedDate date={initiative.created_date} />
+          <VerMinutaButton sourceMeeting={initiative.source_meeting} />
+        </div>
       </td>
       <td className="px-4 py-3 text-xs text-slate-600">{initiative.area || "—"}</td>
       <td className="px-4 py-3 text-xs text-slate-600">{normalizeResponsible(initiative.responsible) || "—"}</td>

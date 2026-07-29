@@ -12,6 +12,7 @@ import { StatusBadge, PriorityBadge } from "@/components/initiatives/StatusBadge
 import { normalizeResponsible } from "@/lib/responsibleNormalizer";
 import FilterBar from "@/components/initiatives/FilterBar";
 import QuickUpdateModal from "@/components/initiatives/QuickUpdateModal";
+import { CreatedDate, VerMinutaButton } from "@/components/initiatives/InitiativeMeta";
 
 const NAME_STORAGE_KEY = "latam_my_initiatives_name";
 
@@ -42,6 +43,11 @@ function MyInitiativeCard({ initiative, onQuickUpdate, isCompleted = false }) {
               {initiative.title}
             </h3>
           </Link>
+        </div>
+
+        <div className="mt-2 flex items-center gap-3 flex-wrap">
+          <CreatedDate date={initiative.created_date} />
+          <VerMinutaButton sourceMeeting={initiative.source_meeting} />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mt-3">
