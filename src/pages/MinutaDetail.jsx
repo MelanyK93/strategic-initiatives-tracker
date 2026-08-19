@@ -3,11 +3,9 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-
-const isUrl = (s) => typeof s === "string" && /^https?:\/\//.test(s);
 
 export default function MinutaDetail() {
   const params = new URLSearchParams(window.location.search);
@@ -18,18 +16,6 @@ export default function MinutaDetail() {
     queryFn: () => base44.entities.Minuta.get(id),
     enabled: !!id,
   });
-
-  const notesIsUrl = isUrl(minuta?.agenda_notes);
-  const { data: fetchedNotes } = useQuery({
-    queryKey: ["minutaNotes", minuta?.agenda_notes],
-    queryFn: async () => {
-      const res = await fetch(minuta.agenda_notes);
-      return res.text();
-    },
-    enabled: notesIsUrl,
-  });
-
-  const notesText = notesIsUrl ? fetchedNotes : minuta?.agenda_notes;
 
   if (!id) {
     return (
@@ -102,29 +88,18 @@ export default function MinutaDetail() {
 
             {minuta.agenda_notes && (
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest">Meeting Notes</h4>
-                  {notesIsUrl && (
-                    <a href={minuta.agenda_notes} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-700">
-                      <ExternalLink className="w-3 h-3" /> Open full notes
-                    </a>
-                  )}
+                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">Meeting Notes</h4>
+                <div className="space-y-1">
+                  {minuta.agenda_notes.split("\n").map((line, i) => {
+                    if (!line.trim()) return <div key={i} className="h-2" />;
+                    const isHeading = line.length < 60 && !line.startsWith(" ") && line.split(" ").length <= 6;
+                    return (
+                      <p key={i} className={cn("text-sm leading-relaxed", isHeading ? "font-semibold text-slate-800 mt-3" : "text-slate-600")}>
+                        {line}
+                      </p>
+                    );
+                  })}
                 </div>
-                {notesIsUrl && !fetchedNotes ? (
-                  <Skeleton className="h-40" />
-                ) : (
-                  <div className="space-y-1">
-                    {(notesText || "").split("\n").map((line, i) => {
-                      if (!line.trim()) return <div key={i} className="h-2" />;
-                      const isHeading = line.length < 60 && !line.startsWith(" ") && line.split(" ").length <= 6;
-                      return (
-                        <p key={i} className={cn("text-sm leading-relaxed", isHeading ? "font-semibold text-slate-800 mt-3" : "text-slate-600")}>
-                          {line}
-                        </p>
-                      );
-                    })}
-                  </div>
-                )}
               </div>
             )}
           </div>
