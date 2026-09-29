@@ -43,7 +43,9 @@ export default function QuickUpdateModal({ initiative, open, onClose }) {
   if (!initiative) return null;
 
   const handleSave = () => {
-    const finalStatus = progress === 100 ? "completed" : status;
+    let finalStatus = status;
+    if (progress === 100) finalStatus = "completed";
+    else if (progress > 0 && status === "not_started") finalStatus = "in_progress";
     updateMutation.mutate({ progress, status: finalStatus, comments });
   };
 
@@ -60,7 +62,12 @@ export default function QuickUpdateModal({ initiative, open, onClose }) {
               <Label className="text-xs text-slate-600">Progress</Label>
               <span className="text-sm font-bold text-indigo-600">{progress}%</span>
             </div>
-            <Slider value={[progress]} onValueChange={(v) => setProgress(v[0])} max={100} step={5} />
+            <Slider value={[progress]} onValueChange={(v) => {
+              const newProgress = v[0];
+              setProgress(newProgress);
+              if (newProgress > 0 && status === "not_started") setStatus("in_progress");
+              if (newProgress === 100) setStatus("completed");
+            }} max={100} step={5} />
           </div>
           <div className="space-y-2">
             <Label className="text-xs text-slate-600">Status</Label>
