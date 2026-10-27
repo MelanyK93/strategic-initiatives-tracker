@@ -1,0 +1,82 @@
+<mjml>
+  <mj-head>
+    <mj-title>Weekly status: {{total_active}} active initiatives</mj-title>
+    <mj-preview>{{date}}: {{in_progress}} in progress, {{at_risk}} at risk</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-text color="#1e293b" font-size="14px" line-height="1.6" padding="0" />
+      <mj-button background-color="#4f46e5" color="#ffffff" border-radius="8px" font-weight="700" inner-padding="13px 26px" align="left" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f8fafc">
+
+    <mj-section background-color="#4f46e5" padding="26px 36px">
+      <mj-column>
+        <mj-image src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699cbcea9e8747ee4e05cb83/d11dcaee7_logo.png" width="118px" align="left" padding="0 0 10px 0" alt="Strategic Initiatives Tracker" />
+        <mj-text color="#ffffff" font-size="17px" font-weight="700" padding="0">Strategic Initiatives Tracker</mj-text>
+        <mj-text color="#c7d2fe" font-size="12px" padding="4px 0 0 0">Weekly status report</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="34px 36px 6px">
+      <mj-column>
+        <mj-text font-size="26px" font-weight="700" line-height="1.2" padding="0">{{total_active}} active initiatives this week</mj-text>
+        <mj-text color="#64748b" padding="8px 0 0 0">{{date}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="18px 36px 6px">
+      <mj-column width="25%">
+        <mj-text align="center" font-size="26px" font-weight="700" color="#4f46e5" background-color="#eef2ff" padding="16px 8px 2px 8px">{{in_progress}}</mj-text>
+        <mj-text align="center" font-size="11px" color="#64748b" background-color="#eef2ff" padding="0 8px 16px 8px">IN PROGRESS</mj-text>
+      </mj-column>
+      <mj-column width="25%">
+        <mj-text align="center" font-size="26px" font-weight="700" color="#64748b" background-color="#f1f5f9" padding="16px 8px 2px 8px">{{not_started}}</mj-text>
+        <mj-text align="center" font-size="11px" color="#64748b" background-color="#f1f5f9" padding="0 8px 16px 8px">NOT STARTED</mj-text>
+      </mj-column>
+      <mj-column width="25%">
+        <mj-text align="center" font-size="26px" font-weight="700" color="#b45309" background-color="#fffbeb" padding="16px 8px 2px 8px">{{at_risk}}</mj-text>
+        <mj-text align="center" font-size="11px" color="#92400e" background-color="#fffbeb" padding="0 8px 16px 8px">AT RISK</mj-text>
+      </mj-column>
+      <mj-column width="25%">
+        <mj-text align="center" font-size="26px" font-weight="700" color="#047857" background-color="#ecfdf5" padding="16px 8px 2px 8px">{{completed}}</mj-text>
+        <mj-text align="center" font-size="11px" color="#047857" background-color="#ecfdf5" padding="0 8px 16px 8px">COMPLETED</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="22px 36px 0">
+      <mj-column>
+        <mj-text font-size="15px" font-weight="700" padding="0 0 6px 0">Average progress across active work</mj-text>
+        <mj-text color="#4f46e5" font-size="22px" font-weight="700" padding="0 0 4px 0">{{avg_progress}}%</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="26px 36px 0">
+      <mj-column>
+        <mj-text font-size="16px" font-weight="700" padding="0 0 10px 0">By department head</mj-text>
+        <mj-text color="#334155" line-height="1.9" padding="0">{{head_lines}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="26px 36px 0">
+      <mj-column background-color="#fffbeb" border-radius="8px" padding="18px 20px">
+        <mj-text font-size="16px" font-weight="700" color="#92400e" padding="0 0 10px 0">Needs attention</mj-text>
+        <mj-text color="#92400e" line-height="1.9" padding="0">{{risk_lines}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="28px 36px 0">
+      <mj-column>
+        <mj-button href="https://latamboard.base44.app">Open the tracker</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#f1f5f9" padding="22px 36px" border-top="1px solid #e5e7eb">
+      <mj-column>
+        <mj-text color="#64748b" font-size="12px" align="center" padding="0">Automated weekly report from the Strategic Initiatives Tracker.</mj-text>
+      </mj-column>
+    </mj-section>
+
+  </mj-body>
+</mjml>
