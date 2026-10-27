@@ -53,14 +53,18 @@ export default async function (req) {
             });
         });
 
-        const headLines = Object.entries(byHead)
-            .sort((a, b) => b[1].active - a[1].active || a[0].localeCompare(b[0]))
+        const allHeads = Object.entries(byHead)
+            .sort((a, b) => b[1].active - a[1].active || a[0].localeCompare(b[0]));
+
+        const headLines = allHeads
+            .slice(0, 16)
             .map(([name, s]) => {
                 const parts = [`${s.active} active`, `${s.inProgress} in progress`];
                 if (s.atRisk > 0) parts.push(`${s.atRisk} at risk`);
                 if (s.notStarted === s.active) parts.push('not started yet');
                 return `<strong>${esc(name)}</strong> · ${parts.join(' · ')}`;
             })
+            .concat(allHeads.length > 16 ? [`and ${allHeads.length - 16} more owners in the tracker`] : [])
             .join('<br />');
 
         const riskLines = risky.length > 0
