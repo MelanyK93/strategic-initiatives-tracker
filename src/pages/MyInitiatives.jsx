@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { User, RefreshCw, Inbox, LogIn, Pencil, ArrowRight, ChevronDown, ChevronRight, CheckCircle2 } from "lucide-react";
+import { User, RefreshCw, Inbox, LogIn, Pencil, ArrowRight, ChevronDown, ChevronRight, CheckCircle2, Share2, Check } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -125,8 +125,16 @@ function NamePrompt({ initialName, onSubmit }) {
 
 export default function MyInitiatives() {
   const queryClient = useQueryClient();
-  const [userName, setUserName] = useState(() => localStorage.getItem(NAME_STORAGE_KEY) || "");
+  const [userName, setUserName] = useState(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("name");
+    if (fromUrl && fromUrl.trim()) {
+      localStorage.setItem(NAME_STORAGE_KEY, fromUrl.trim());
+      return fromUrl.trim();
+    }
+    return localStorage.getItem(NAME_STORAGE_KEY) || "";
+  });
   const [editingName, setEditingName] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [filters, setFilters] = useState({ search: "", status: [], priority: [], area: [], country: [], timeline: [] });
   const [quickUpdate, setQuickUpdate] = useState(null);
   const [showCompleted, setShowCompleted] = useState(false);
@@ -143,10 +151,18 @@ export default function MyInitiatives() {
     localStorage.setItem(NAME_STORAGE_KEY, name);
     setUserName(name);
     setEditingName(false);
+    window.history.replaceState(null, "", `/MyInitiatives?name=${encodeURIComponent(name)}`);
   };
 
   const handleChangeName = () => {
     setEditingName(true);
+  };
+
+  const copyShareLink = async () => {
+    const link = `${window.location.origin}/MyInitiatives?name=${encodeURIComponent(userName)}`;
+    await navigator.clipboard.writeText(link);
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 2000);
   };
 
   const { data: initiatives = [], isLoading } = useQuery({
@@ -209,9 +225,15 @@ export default function MyInitiatives() {
               <p className="text-sm text-slate-500">Initiatives assigned to {userName}</p>
             </div>
           </div>
-          <Button variant="outline" size="sm" onClick={handleChangeName} className="text-xs border-slate-200 text-slate-600 hover:bg-slate-50">
-            <Pencil className="w-3.5 h-3.5 mr-1.5" /> Change name
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" onClick={copyShareLink} className="text-xs border-slate-200 text-slate-600 hover:bg-slate-50">
+              {linkCopied ? <Check className="w-3.5 h-3.5 mr-1.5 text-emerald-600" /> : <Share2 className="w-3.5 h-3.5 mr-1.5" />}
+              {linkCopied ? "Link copied" : "Copy my link"}
+            </Button>
+            <Button variant="outline" size="sm" onClick={handleChangeName} className="text-xs border-slate-200 text-slate-600 hover:bg-slate-50">
+              <Pencil className="w-3.5 h-3.5 mr-1.5" /> Change name
+            </Button>
+          </div>
         </div>
 
         <div className="space-y-4">
