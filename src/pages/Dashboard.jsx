@@ -67,12 +67,18 @@ export default function Dashboard() {
   const handleExportExcel = () => {
     const STATUS_MAP = { not_started: 'Not Started', in_progress: 'In Progress', completed: 'Completed', at_risk: 'At Risk', blocked: 'Blocked' };
     const PRIORITY_MAP = { high: 'High', medium: 'Medium', low: 'Low' };
-    const headers = ['Title', 'Action', 'Area', 'Country', 'Responsible', 'Status', 'Priority', 'Progress (%)', 'Timeline', 'Comments'];
-    const rows = filtered.map(i => [
-      i.title || '', i.action || '', i.area || '', i.country || '', i.responsible || '',
-      STATUS_MAP[i.status] || i.status || '', PRIORITY_MAP[i.priority] || i.priority || '',
-      i.progress || 0, i.timeline || '', i.comments || ''
-    ]);
+    const headers = ['Title', 'Action', 'Area', 'Country', 'Responsible', 'Status', 'Priority', 'Progress (%)', 'Timeline', 'Comments', 'Last Updated', 'Days Without Update', 'Last Note'];
+    const today = new Date();
+    const rows = filtered.map(i => {
+      const log = [...(i.updates || [])].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+      const lastUpdated = i.updated_date ? i.updated_date.slice(0, 10) : '';
+      const daysSince = i.updated_date ? Math.floor((today - new Date(i.updated_date)) / 86400000) : '';
+      return [
+        i.title || '', i.action || '', i.area || '', i.country || '', i.responsible || '',
+        STATUS_MAP[i.status] || i.status || '', PRIORITY_MAP[i.priority] || i.priority || '',
+        i.progress || 0, i.timeline || '', i.comments || '', lastUpdated, daysSince, log[0]?.note || ''
+      ];
+    });
     const csvContent = [headers, ...rows].map(row =>
       row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
     ).join('\n');
@@ -80,7 +86,7 @@ export default function Dashboard() {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `LATAM_Action_Plan_Summary_${new Date().toISOString().split('T')[0]}.csv`;
+    a.download = `LATAM_Iniciativas_${new Date().toISOString().split('T')[0]}.csv`;
     document.body.appendChild(a);
     a.click();
     window.URL.revokeObjectURL(url);
@@ -112,7 +118,7 @@ export default function Dashboard() {
           <div className="flex gap-2">
             <Button onClick={() => setShowCreate(true)} size="sm" className="bg-indigo-600 hover:bg-indigo-700">+ New Action</Button>
             <Button onClick={handleExportExcel} disabled={filtered.length === 0} size="sm" variant="outline" className="border-emerald-600 text-emerald-700 hover:bg-emerald-50">
-              <Download className="w-4 h-4 mr-2" /> Excel
+              <Download className="w-4 h-4 mr-2" /> CSV
             </Button>
           </div>
         </div>
